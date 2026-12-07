@@ -4,3 +4,4 @@
 - Anvil: 3 blocks of iron on the top row, 1 iron ingot in the middle of the middle row, 3 iron ingots on the bottom row.
 - Netherite ingot: craft 4 netherite scrap + 4 gold ingots (shapeless) in a crafting table; 9 ingots come from 1 block of netherite. Upgrading gear needs a smithing table + netherite upgrade template.
 - Golden apple: 8 gold ingots around 1 apple (full 3x3 ring). The enchanted golden apple is NOT craftable.
+- New weapons: mace (smash attack after falling 1.5+ blocks; craft heavy core + breeze rod), spear (1.21.11; 4.5 block reach, cannot hit closer than 2 blocks; jab and charge attacks), trident (cannot be crafted; 9 melee damage), wind charge (1 breeze rod = 4).

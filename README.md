@@ -64,10 +64,13 @@ node server.js         # http://localhost:3000  (Node 20+)
 ## Vercel
 Add the env vars (Settings -> Environment Variables), redeploy. `vercel.json` already bundles `knowledge/`.
 
+## The UI (all pixel art is original, made by `tools/make_items.py`)
+Minecraft-style HUD: a **hotbar** of nine quick questions (sword, mace, spear, trident, wind charge, elytra, totem, ender pearl, golden apple - click, or press 1-9 then Enter, or scroll the wheel over it), hearts that bob while it thinks and lose a heart on errors, a hunger bar, an **XP bar with levels** (every answer is XP) and "Advancement Made!" pop-ups. A mace and a trident are planted in the grass next to the diamond sword: click the mace to smash, the trident to call lightning. Phone layout, formatted answers, copy and retry buttons are covered by browser tests.
+
 ## Teaching it more
 The agent looks things up instead of guessing. For a real question the server does the lookup FIRST (wikis, Fandom, Mojang versions, server status, Modrinth, your notes) and then asks the AI once, so answers are faster and use about half the free-tier tokens (`LLM_PREFETCH=off` goes back to letting the AI call the tools itself). Tools: `search_minecraft` queries the official wiki + the Fandom Minecraft wiki + your own notes in one
 call; `search_wiki`/`get_wiki_page` read any wiki (a verified list of community wikis is in `knowledge/core-wikis.md`); Modrinth, Mojang
-version data and live server status have their own tools. Your own lessons go in [`knowledge/`](knowledge/README.md) - plain files, shared by
+version data and live server status have their own tools. Your own lessons go in [`knowledge/`](knowledge/README.md) (it already teaches PvP kits, mace, spear and spear-mace PvP, SMPs like Lifesteal, and a player FAQ - all checked against the Minecraft Wiki) - plain files, shared by
 every AI, so a new API key never needs re-teaching. Personality lives in `lib/prompt.js` (documented in `agent/*.md`); new tools go in `lib/wiki.js`.
 
 ## Layout

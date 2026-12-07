@@ -10,6 +10,15 @@
   const hist = document.getElementById("history");
   const chatEl = document.querySelector(".chat");
   const MENU = {
+    "⚔ PvP & Kits": [
+      "How do I play spear mace PvP? Explain the kit and a sensible game plan.",
+      "How does the mace work, and what do Density, Breach and Wind Burst do?",
+      "How does the spear work? Explain jab vs charge attacks and the Lunge enchantment.",
+      "What are all the PvP kit types (sword, axe, SMP, crystal, pot, UHC, cart, mace, spear)?",
+      "What do PvP terms like w-tap, s-tap, hit-select and stun slam mean?",
+      "How do I get a mace, a spear and a trident?",
+      "How does crystal PvP work, and why do many SMPs ban it?"
+    ],
     "⚒ Crafting": [
       "What are all the ingredients and the exact crafting recipe for an anvil, and how do I repair it?",
       "How do I craft and use a smithing table, and how do netherite upgrades work step by step?",
@@ -60,10 +69,10 @@
       "How do I set up a sugar cane, bamboo, or kelp auto-farm?"
     ],
     "🏝 SMPs & Servers": [
-      "What is Lifesteal SMP, how do hearts work, and what are the main rules?",
-      "Explain the Unstable SMP: what is it, who is in it, and what makes it different?",
-      "What are the most popular Minecraft SMPs right now and what is each one known for?",
-      "How does the Lifesteal plugin work and which versions or servers support it?",
+      "What is an SMP, and how do I join one?",
+      "How does Lifesteal SMP work (hearts, bans and revives)?",
+      "What is the Dream SMP?",
+      "What is the Unstable SMP? There seem to be several - how do I tell them apart?",
       "What are the big Hypixel game modes and which one should a beginner start with?"
     ],
     "📦 Mods & Packs": [
@@ -82,9 +91,9 @@
     ]
   };
   const btn = form.querySelector("button.send");
-  const GREETING = "Hey miner! I'm FindCraft ⛏️ Ask me anything about Minecraft!";
-  const CHIPS = [["⚒ Craft an anvil", "How do I craft an anvil?"], ["💎 Find diamonds", "Where is the best place to find diamonds?"], ["🆕 Latest version", "What is the latest Minecraft version?"],
-    ["✨ What is Mending?", "What does the Mending enchantment do?"], ["👹 Beat the Warden", "How do I beat the Warden?"], ["🖥 Is Hypixel online?", "Is mc.hypixel.net online?"]];
+  const GREETING = "Hey miner! I'm FindCraft ⛏️ Ask anything, or use your hotbar!";
+  const CHIPS = [["⚔ Spear Mace PvP", "How do I play spear mace PvP?"], ["🔨 Mace PvP basics", "How do I use a mace in PvP?"], ["❤ How Lifesteal works", "How does Lifesteal SMP work?"],
+    ["💎 Find diamonds", "Where is the best place to find diamonds?"], ["🆕 Latest version", "What is the latest Minecraft version?"], ["🖥 Is Hypixel online?", "Is mc.hypixel.net online?"]];
 
   // ---------- chat history (localStorage) ----------
   const KEY = "mm-chats-v1";
@@ -211,6 +220,7 @@
 
   // ---------- talking to the chat API (streamed newline-delimited JSON) ----------
   async function ask(message, retryEl) {
+    if (btn.disabled) return;   // one question at a time
     const c = chat; // keep writing to this chat even if the reader switches away mid-answer
     const sent = Date.now();
     log.querySelectorAll(".chips").forEach((n) => n.remove());
@@ -223,7 +233,7 @@
     }
     const bot = add("", "bot", sent);
     const stopTyping = startTyping(bot);
-    btn.disabled = true;
+    btn.disabled = true; hudBusy(true);
     let text = "", raf = 0;
     const paint = () => { raf = 0; if (text) { stopTyping(); rich(bot, text); follow(); } }; // batch DOM work: smooth scrolling on huge answers
     try {
@@ -266,18 +276,18 @@
       const done = Date.now();
       c.msgs.push({ r: "bot", t: text.slice(0, 20000), ts: done });
       c.ts = done; bot.dataset.time = "  ·  " + fmtTime(done);
-      rich(bot, text); addCopy(bot, text);
+      rich(bot, text); addCopy(bot, text); hudAnswered();
     } catch (e) {
       if (raf) cancelAnimationFrame(raf);
       stopTyping();
       bot.textContent = friendly(String(e.message || e));
       bot.title = String(e.message || e);   // the technical reason, visible on hover
-      bot.classList.remove("rich"); bot.classList.add("err");
+      bot.classList.remove("rich"); bot.classList.add("err"); hudHurt();
       const rb = document.createElement("button"); rb.type = "button"; rb.className = "retry-btn"; rb.textContent = "↻ RETRY";
       rb.addEventListener("click", () => ask(message, bot));
       bot.appendChild(rb);
     } finally {
-      btn.disabled = false;
+      btn.disabled = false; hudBusy(false);
       save(); follow();
     }
   }
@@ -583,6 +593,150 @@
       parts.push({ x: r.left + r.width / 2 + rnd(-10, 10), y: r.top + rnd(10, r.height * 0.7), vx: rnd(-2.5, 2.5), vy: rnd(-3.5, -0.5), g: 0.12,
         life: rnd(22, 40), max: 40, size: snap(rnd(4, 8)), color: pick(["#e8ffff", "#5decf5", "#4adbe6", "#ffe27a"]), shrink: true });
     }
+    if (!running) { running = true; requestAnimationFrame(stepFx); }
+  });
+
+  // ---------- Minecraft HUD: hotbar of quick questions, hearts, hunger, XP + levels, advancement toasts ----------
+  const ITEMS = [
+    ["sword", "Netherite Sword", "Sword PvP & enchants", "What are the best sword enchantments, and how do I win at sword PvP?"],
+    ["mace", "Mace", "Smash attacks, Density & Breach", "How do I use a mace in PvP? Explain smash attacks, Density, Breach and Wind Burst."],
+    ["spear", "Netherite Spear", "Jab, charge & Lunge", "How does the spear work? Explain jab vs charge attacks and the Lunge enchantment, and how Spear Mace PvP is played."],
+    ["trident", "Trident", "Riptide, Loyalty & Channeling", "How do I get a trident, and what do Riptide, Loyalty and Channeling do?"],
+    ["wind-charge", "Wind Charge", "Launch yourself for smashes", "How do wind charges work, and how do I use them to launch myself for mace smashes?"],
+    ["elytra", "Elytra", "Gliding & fireworks", "How do I get an elytra, and how do I use it in PvP with a mace?"],
+    ["totem", "Totem of Undying", "Cheat death", "How does the totem of undying work, and how should I use it in PvP?"],
+    ["ender-pearl", "Ender Pearl", "Teleport & escape", "How do ender pearls work, and how do I use them in PvP?"],
+    ["golden-apple", "Golden Apple", "Healing & recipe", "How do golden apples work, and how do I craft one?"],
+  ];
+  const hotbar = document.getElementById("hotbar"), tip = document.getElementById("tip"), toasts = document.getElementById("toasts");
+  const heartsEl = document.getElementById("hearts"), foodEl = document.getElementById("food"), hudEl = document.getElementById("hud");
+  const xpEl = document.getElementById("xp"), xpFill = document.getElementById("xpFill"), xpLevel = document.getElementById("xpLevel");
+  let sel = -1, tipTimer = 0;
+  const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+  const slots = ITEMS.map(([icon, name, sub, q], i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "slot"; b.setAttribute("aria-label", `${name}: ${sub} (press ${i + 1})`);
+    const img = document.createElement("img"); img.src = `items/${icon}.svg`; img.alt = ""; img.width = 16; img.height = 16; img.draggable = false;
+    const num = document.createElement("span"); num.className = "num"; num.textContent = i + 1;
+    b.append(img, num);
+    b.addEventListener("mouseenter", () => showTip(i, 0));
+    b.addEventListener("mouseleave", () => { if (sel !== i) hideTip(); else showTip(i, 0); });
+    b.addEventListener("focus", () => showTip(i, 0));
+    b.addEventListener("blur", hideTip);
+    b.addEventListener("click", () => { select(i); closePanels(); explored(i); ask(q); });
+    hotbar.appendChild(b);
+    return b;
+  });
+
+  function showTip(i, ms) {
+    const [, name, sub] = ITEMS[i];
+    tip.textContent = "";
+    const n = document.createElement("b"); n.textContent = name;
+    const d = document.createElement("i"); d.textContent = sub;
+    const h = document.createElement("u"); h.textContent = "Click, or press " + (i + 1) + " then Enter, to ask";
+    tip.append(n, d, h); tip.hidden = false;
+    const r = slots[i].getBoundingClientRect(), t = tip.getBoundingClientRect();
+    tip.style.left = Math.max(6, Math.min(innerWidth - t.width - 6, r.left + r.width / 2 - t.width / 2)) + "px";
+    tip.style.top = Math.max(6, r.top - t.height - 10) + "px";
+    clearTimeout(tipTimer);
+    if (ms) tipTimer = setTimeout(hideTip, ms);
+  }
+  function hideTip() { tip.hidden = true; clearTimeout(tipTimer); }
+  function select(i) {
+    sel = i;
+    slots.forEach((b, k) => b.classList.toggle("sel", k === i));
+  }
+  // number keys pick a slot (like in the game), Enter asks about it; the mouse wheel over the hotbar scrolls through slots
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea, select, [contenteditable]")) return;
+    if (/^[1-9]$/.test(e.key)) { select(+e.key - 1); showTip(+e.key - 1, 2200); }
+    else if (e.key === "Enter" && sel >= 0 && !e.target.closest("button")) { closePanels(); explored(sel); ask(ITEMS[sel][3]); }
+  });
+  hotbar.addEventListener("wheel", (e) => { e.preventDefault(); const n = ((sel < 0 ? 0 : sel) + (e.deltaY > 0 ? 1 : -1) + ITEMS.length) % ITEMS.length; select(n); showTip(n, 1800); }, { passive: false });
+
+  // hearts + hunger: ten of each; the hearts bob while FindCraft works, flash when something goes wrong and slowly regenerate
+  let health = 10, lastHurt = 0;
+  const heart = [], meat = [];
+  for (let i = 0; i < 10; i++) {
+    const h = document.createElement("i"); h.style.setProperty("--i", i); heartsEl.appendChild(h); heart.push(h);
+    const f = document.createElement("i"); foodEl.appendChild(f); meat.push(f);
+  }
+  const paintHealth = () => { heart.forEach((h, i) => h.classList.toggle("off", i >= health)); heartsEl.setAttribute("aria-label", `Health ${health} of 10`); };
+  paintHealth();
+  function hudBusy(on) { heartsEl.classList.toggle("regen", on); }
+  function hudHurt() {
+    lastHurt = Date.now();
+    if (health > 2) { health--; paintHealth(); const h = heart[health]; h.classList.remove("hurt"); void h.offsetWidth; h.classList.add("hurt"); }
+    hudEl.classList.remove("hurt"); void hudEl.offsetWidth; hudEl.classList.add("hurt");
+  }
+  setInterval(() => { if (health < 10 && !btn.disabled && Date.now() - lastHurt > 9000) { health++; paintHealth(); } }, 3000);   // regenerates a heart every few seconds, after a short calm
+
+  // XP: every answer is XP; level n needs n+3 answers
+  let xp = lsGet("fc-xp", 0);
+  const levelOf = (n) => { let l = 0, need = 3; while (n >= need) { n -= need; l++; need = 3 + l; } return [l, n / need]; };
+  function paintXp(flash) {
+    const [l, frac] = levelOf(xp);
+    xpFill.style.width = Math.round(frac * 100) + "%"; xpLevel.textContent = l; xpEl.setAttribute("aria-valuenow", Math.round(frac * 100));
+    if (flash) { xpEl.classList.remove("levelup"); void xpEl.offsetWidth; xpEl.classList.add("levelup"); }
+    return l;
+  }
+  paintXp(false);
+  const adv = new Set(lsGet("fc-adv", []));
+  function toast(title, text, icon) {
+    const t = document.createElement("div"); t.className = "toast";
+    const ic = document.createElement("div"); ic.className = "ic"; const im = document.createElement("img"); im.src = `items/${icon}.svg`; im.alt = ""; ic.appendChild(im);
+    const body = document.createElement("div"); const b = document.createElement("b"); b.textContent = title; const sp = document.createElement("span"); sp.textContent = text; body.append(b, sp);
+    t.append(ic, body); toasts.appendChild(t);
+    setTimeout(() => t.remove(), 4900);
+  }
+  function achieve(id, text, icon) { if (adv.has(id)) return; adv.add(id); lsSet("fc-adv", [...adv]); toast("Advancement Made!", text, icon); }
+  const seen = new Set();
+  function explored(i) { seen.add(i); if (seen.size === ITEMS.length) achieve("hotbar", "Fully Loaded", "elytra"); }
+  function hudAnswered() {
+    const before = levelOf(xp)[0];
+    xp++; lsSet("fc-xp", xp);
+    const after = paintXp(true);
+    if (after > before) toast("Level Up!", "You reached level " + after, "totem");
+    achieve("first", "Hello, Miner!", "sword");
+  }
+
+  // the planted mace smashes (wind-burst ring + shake) and the trident calls lightning
+  const maceEl = document.getElementById("groundMace"), tridentEl = document.getElementById("groundTrident");
+  function shakeScene() {
+    const shaken = document.querySelectorAll(".chat, .hero");
+    shaken.forEach((el) => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); });
+    setTimeout(() => shaken.forEach((el) => el.classList.remove("shake")), 520);
+  }
+  maceEl.addEventListener("click", (e) => {
+    e.stopPropagation();
+    maceEl.classList.remove("smash"); void maceEl.offsetWidth; maceEl.classList.add("smash");
+    if (reduceMotion) return;
+    setTimeout(() => {                                          // impact: ring of wind + dust along the grass
+      const r = maceEl.getBoundingClientRect(), x = r.left + r.width / 2, y = surfaceY() - 2;
+      for (let i = 0; i < 36; i++) {
+        const a = (i / 36) * Math.PI * 2;
+        parts.push({ x, y, vx: Math.cos(a) * 8, vy: Math.sin(a) * 2.6 - 0.8, g: 0.04, life: 20, max: 20, size: 8, color: pick(["#ffffff", "#dff4ff", "#9fd8f0"]), fade: true });
+      }
+      for (let i = 0; i < 14; i++) parts.push({ floor: y + 4, bounce: true, x: x + rnd(-14, 14), y, vx: rnd(-3, 3), vy: rnd(-6, -2), g: 0.35, life: rnd(30, 60), max: 60, size: snap(rnd(4, 8)), color: pick(["#5fa83a", "#7a5539", "#8b5a2b"]) });
+      shakeScene();
+      if (!running) { running = true; requestAnimationFrame(stepFx); }
+    }, 380);
+  });
+  tridentEl.addEventListener("click", (e) => {
+    e.stopPropagation();
+    tridentEl.classList.remove("zap"); void tridentEl.offsetWidth; tridentEl.classList.add("zap");
+    setTimeout(() => tridentEl.classList.remove("zap"), 720);
+    if (reduceMotion) return;
+    const r = tridentEl.getBoundingClientRect(), x = r.left + r.width / 2, tipY = Math.max(0, r.top);
+    let cx = x + rnd(-30, 30);
+    for (let y = 0; y < tipY; y += 10) {                        // a jagged bolt from the sky to the tip (Channeling)
+      cx += rnd(-12, 12) + (x - cx) * 0.08;
+      parts.push({ x: cx, y, vx: 0, vy: 0, g: 0, life: rnd(8, 14), max: 14, size: 8, color: pick(["#ffffff", "#fff3a0", "#bff3ff"]), fade: true });
+    }
+    for (let i = 0; i < 22; i++) parts.push({ x, y: tipY, vx: rnd(-3, 3), vy: rnd(-4, 0.5), g: 0.15, life: rnd(14, 30), max: 30, size: snap(rnd(4, 8)), color: pick(["#fff3a0", "#bff3ff", "#35c4b0"]), shrink: true });
+    flashEl.classList.remove("on"); void flashEl.offsetWidth; flashEl.classList.add("on");
     if (!running) { running = true; requestAnimationFrame(stepFx); }
   });
 
