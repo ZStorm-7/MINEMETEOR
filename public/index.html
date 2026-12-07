@@ -32,10 +32,17 @@
     <input id="input" autocomplete="off" placeholder="Ask FindCraft anything…" aria-label="Message" required>
     <button type="submit" class="send">Send ⛏️</button>
   </form>
+  <div class="hud" id="hud">
+    <div class="hud-bars"><div class="hearts" id="hearts" role="img" aria-label="Health"></div><div class="food" id="food" aria-hidden="true"></div></div>
+    <div class="xp" id="xp" role="progressbar" aria-label="Experience level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="xp-fill" id="xpFill"></span><span class="xp-level" id="xpLevel">0</span></div>
+    <nav class="hotbar" id="hotbar" aria-label="Quick questions: pick an item to ask about it"></nav>
+  </div>
 </main>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
 
 <div class="clock" id="clock" aria-label="Current time"><span id="clockIcon">🌙</span><time id="clockTime"></time></div>
-<div class="ground"><img class="ground-sword" id="groundSword" src="ground-sword.svg" alt="A diamond sword stuck in the ground" width="64" height="128"><div class="stone" aria-hidden="true"></div><footer>FindCraft · unofficial fan project, not affiliated with Mojang or Microsoft</footer></div>
+<div class="ground"><img class="ground-sword" id="groundSword" src="ground-sword.svg" alt="A diamond sword stuck in the ground" width="64" height="128"><img class="ground-mace" id="groundMace" src="items/mace-planted.svg" alt="A mace stuck in the ground" width="64" height="128"><img class="ground-trident" id="groundTrident" src="items/trident-planted.svg" alt="A trident stuck in the ground" width="64" height="128"><div class="stone" aria-hidden="true"></div><footer>FindCraft · unofficial fan project, not affiliated with Mojang or Microsoft</footer></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="flash" id="flash" aria-hidden="true"></div>
 <script src="app.js"></script>

@@ -10,6 +10,11 @@ const QUIZ = [
   { q: "how do i craft a golden apple", ok: [/8|eight/i, /gold/i, /apple/i], why: "recipe from the wiki" },
   { q: "what is the latest minecraft release version", ok: [/\b2\d\.\d/, /^(?![\s\S]*\b1\.2\d\.\d)/], why: "live Mojang version data (no '1.' prefix)" },
   { q: "what does Unbreaking do", ok: [/50\s*%|33\s*%|25\s*%|1\s*\/\s*\(?\s*level/i], why: "taught core fact" },
+  { q: "how do i play spear mace pvp", ok: [/lunge/i, /mace/i, /spear/i, /wind charge/i], why: "taught PvP guide (kit + Lunge + wind charges)" },
+  { q: "what is a stun slam", ok: [/axe/i, /mace/i, /shield/i], why: "taught PvP slang" },
+  { q: "how does lifesteal smp work", ok: [/heart/i, /ban|beacon|revive/i], why: "taught SMP facts" },
+  { q: "how does the lunge enchantment work", ok: [/\b27\b|\b18\b|\b9\b/, /hunger|saturation|food/i], why: "exact Lunge numbers from the wiki" },
+  { q: "how do I craft a spear", ok: [/stick/i, /planks|copper|iron|diamond|gold/i], why: "tiered recipe reader" },
 ];
 
 (async () => {
