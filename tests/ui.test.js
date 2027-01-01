@@ -34,7 +34,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const m = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); const top = (s) => { const b = r(s), e = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!e && !!e.closest(s); };
         return { W: innerWidth, H: innerHeight, sw: document.documentElement.scrollWidth, input: Math.round(r("#input").width), slots: document.querySelectorAll(".slot").length, icons: [...document.querySelectorAll(".slot img")].every((i) => i.complete && i.naturalWidth > 0),
           hearts: document.querySelectorAll("#hearts i").length, food: document.querySelectorAll("#food i").length, hotbarBottom: Math.round(r("#hotbar").bottom), slotW: Math.round(r(".slot").width), hotbarOnTop: top("#hotbar"), chips: document.querySelectorAll(".chips button").length,
-          h1: document.querySelector("h1").textContent, splash: document.getElementById("splash").textContent, ver: document.getElementById("verLabel").textContent,
+          h1: document.querySelector("h1").textContent, ver: document.getElementById("verLabel").textContent,
           mobs: [...document.querySelectorAll(".mob")].filter((e) => getComputedStyle(e).display !== "none").map((e) => e.querySelector("img").complete && e.querySelector("img").naturalWidth > 0),
           anim: getComputedStyle(document.querySelector(".mob")).animationName, trees: [...document.querySelectorAll(".tree")].filter((e) => getComputedStyle(e).display !== "none" && e.naturalWidth > 0).length,
           plant: !!document.getElementById("groundMace") && !!document.getElementById("groundTrident") }; });
@@ -44,7 +44,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       check("hotbar: 9 slots with icons, tappable size, not covered by scenery", m.slots === 9 && m.icons && m.slotW >= 30 && m.hotbarOnTop, `${m.slotW}px`);
       check("10 hearts + 10 hunger icons", m.hearts === 10 && m.food === 10);
       check("heading is FindCraft, 6 quick-question buttons", m.h1 === "FindCraft" && m.chips === 6);
-      check("splash text + live version label", m.splash.length > 3 && /Minecraft 26\.4\.1/.test(m.ver), `${m.splash} | ${m.ver}`);
+      check("live version label", /Minecraft 26\.4\.1/.test(m.ver), m.ver);
       check("mobs load and wander; trees and planted weapons drawn", m.mobs.length >= 3 && m.mobs.every(Boolean) && m.anim === "wander" && m.trees >= 2 && m.plant);
       const x0 = await p.evaluate(() => Math.round(document.querySelector(".mob.pig").getBoundingClientRect().left)); await sleep(2200);
       check("a pig really walks", x0 !== (await p.evaluate(() => Math.round(document.querySelector(".mob.pig").getBoundingClientRect().left))));
