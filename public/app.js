@@ -469,8 +469,6 @@
     if (parts.length || gh.length) requestAnimationFrame(stepFx); else running = false;
   }
 
-  const gz = document.getElementById("groundZombie");
-  if (gz) gz.addEventListener("click", () => { gz.classList.remove("hit"); void gz.offsetWidth; gz.classList.add("hit"); });
   window.__mm = { boom };   // handy for manual testing in the console
 
   // ---------- custom animated cursors (pickaxe / sword / torch / arrow) ----------

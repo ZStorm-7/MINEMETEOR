@@ -345,13 +345,6 @@ html,body{overflow-x:hidden;max-width:100%}
 .pxi{display:inline-block;width:1.25em;height:1.25em;vertical-align:-0.25em;image-rendering:pixelated;margin:0 .15em}
 .pick-swing .pxi{width:1.6em;height:1.6em}
 
-/* a zombie standing guard next to the planted sword, bottom-left corner */
-.ground-zombie{position:absolute;left:calc(2.5% + 66px);bottom:calc(100% - 26px);width:56px;height:84px;z-index:2;image-rendering:pixelated;cursor:pointer;animation:zidle 1.2s steps(2) infinite;transform-origin:50% 100%}
-.ground-zombie.hit{animation:zhit .5s steps(5)}
-@keyframes zidle{50%{transform:translateY(-2px)}}
-@keyframes zhit{30%{transform:rotate(-14deg) translateX(6px)}60%{transform:rotate(6deg)}}
-@media (max-width:520px){.ground-zombie{left:calc(3% + 50px);width:42px;height:63px;bottom:calc(100% - 20px)}}
-@media (prefers-reduced-motion:reduce){.ground-zombie,.ground-zombie.hit{animation:none}}
 
 /* bigger hotbar: larger slots, icons and numbers on every screen */
 .hotbar{padding:4px}

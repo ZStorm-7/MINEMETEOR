@@ -36,7 +36,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
           hearts: document.querySelectorAll("#hearts i").length, food: document.querySelectorAll("#food i").length, hotbarBottom: Math.round(r("#hotbar").bottom), slotW: Math.round(r(".slot").width), hotbarOnTop: top("#hotbar"), chips: document.querySelectorAll(".chips button").length,
           h1: document.querySelector("h1").textContent, ver: document.getElementById("verLabel").textContent,
           trees: [...document.querySelectorAll(".tree")].filter((e) => getComputedStyle(e).display !== "none" && e.naturalWidth > 0).length,
-          mobCount: document.querySelectorAll(".mob").length, cornerZombie: !!document.getElementById("groundZombie") && document.getElementById("groundZombie").naturalWidth > 0,
+          mobCount: document.querySelectorAll(".mob").length,
           plant: !!document.getElementById("groundMace") && !!document.getElementById("groundTrident") }; });
       check("no sideways scroll", m.sw <= m.W, `${m.sw}/${m.W}`);
       check("input is wide", m.input >= Math.min(300, m.W * 0.6), m.input + "px");
@@ -45,7 +45,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       check("10 hearts + 10 hunger icons", m.hearts === 10 && m.food === 10);
       check("heading is FindCraft, 6 quick-question buttons", m.h1 === "FindCraft" && m.chips === 6);
       check("live version label", /Minecraft 26\.4\.1/.test(m.ver), m.ver);
-      check("trees, planted weapons and corner zombie drawn, no wandering mobs", m.trees >= 2 && m.plant && m.mobCount === 0 && m.cornerZombie);
+      check("trees and planted weapons drawn, no mobs", m.trees >= 2 && m.plant && m.mobCount === 0);
       if (OUT) await p.screenshot({ path: `${OUT}/ui-${label.split(" ")[0]}-1-start.png` });
 
       // chat: quick button -> typing indicator -> formatted, safe answer
