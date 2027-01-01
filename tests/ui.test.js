@@ -35,9 +35,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         return { W: innerWidth, H: innerHeight, sw: document.documentElement.scrollWidth, input: Math.round(r("#input").width), slots: document.querySelectorAll(".slot").length, icons: [...document.querySelectorAll(".slot img")].every((i) => i.complete && i.naturalWidth > 0),
           hearts: document.querySelectorAll("#hearts i").length, food: document.querySelectorAll("#food i").length, hotbarBottom: Math.round(r("#hotbar").bottom), slotW: Math.round(r(".slot").width), hotbarOnTop: top("#hotbar"), chips: document.querySelectorAll(".chips button").length,
           h1: document.querySelector("h1").textContent, ver: document.getElementById("verLabel").textContent,
-          trees: [...document.querySelectorAll(".tree")].filter((e) => getComputedStyle(e).display !== "none" && e.naturalWidth > 0).length,
           mobCount: document.querySelectorAll(".mob").length,
-          plant: !!document.getElementById("groundMace") && !!document.getElementById("groundTrident") }; });
+          treeCount: document.querySelectorAll(".tree").length, plant: !document.getElementById("groundMace") && !!document.getElementById("groundTrident") }; });
       check("no sideways scroll", m.sw <= m.W, `${m.sw}/${m.W}`);
       check("input is wide", m.input >= Math.min(300, m.W * 0.6), m.input + "px");
       if (o.isMobile) check("hotbar fully visible without scrolling", m.hotbarBottom <= m.H, `${m.hotbarBottom}/${m.H}`);
@@ -45,7 +44,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       check("10 hearts + 10 hunger icons", m.hearts === 10 && m.food === 10);
       check("heading is FindCraft, 6 quick-question buttons", m.h1 === "FindCraft" && m.chips === 6);
       check("live version label", /Minecraft 26\.4\.1/.test(m.ver), m.ver);
-      check("trees and planted weapons drawn, no mobs", m.trees >= 2 && m.plant && m.mobCount === 0);
+      check("planted trident drawn, no trees, no planted mace, no mobs", m.plant && m.treeCount === 0 && m.mobCount === 0);
       if (OUT) await p.screenshot({ path: `${OUT}/ui-${label.split(" ")[0]}-1-start.png` });
 
       // chat: quick button -> typing indicator -> formatted, safe answer
@@ -63,9 +62,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       check("answer earns XP and an Advancement toast", parseInt(lvl1.fill) > 0 && /Advancement Made/.test(lvl1.toast) && /Hello, Miner/.test(lvl1.toast), lvl1.fill);
 
       // hotbar: number key + Enter, click, tooltip, level up
-      await p.keyboard.press("3"); check("number key 3 selects slot 3", (await p.evaluate(() => [...document.querySelectorAll(".slot")].findIndex((s) => s.classList.contains("sel")))) === 2);
-      await p.keyboard.press("Enter"); await p.waitForSelector(".msg.bot .copy-btn >> nth=1", { timeout: 15000 }); await sleep(250);
-      check("Enter asks the selected item (spear)", /spear/i.test(asked[1] || ""), (asked[1] || "").slice(0, 40));
+      const before = asked.length;
+      await p.keyboard.press("3"); await p.waitForSelector(".msg.bot .copy-btn >> nth=1", { timeout: 15000 }); await sleep(250);
+      check("number key 3 selects slot 3", (await p.evaluate(() => [...document.querySelectorAll(".slot")].findIndex((s) => s.classList.contains("sel")))) === 2);
+      check("number key 3 asks its question straight away (no Enter needed)", asked.length === before + 1 && /spear/i.test(asked[asked.length - 1] || ""), (asked[asked.length - 1] || "").slice(0, 40));
       await p.click(".slot >> nth=3"); await p.waitForSelector(".msg.bot .copy-btn >> nth=2", { timeout: 15000 }); await sleep(250);
       check("clicking a slot asks its question (trident)", /trident/i.test(asked[2] || ""));
       check("level goes up after 3 answers", +(await p.evaluate(() => document.getElementById("xpLevel").textContent)) >= 1);
@@ -80,7 +80,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       check("retry replaces the error with an answer", (await p.locator(".msg.err").count()) === 0);
 
       // planted weapons, menu, world interactions
-      await p.click("#groundMace", { force: true }); await sleep(150); check("planted mace smashes", await p.evaluate(() => document.getElementById("groundMace").classList.contains("smash")));
       await p.click("#groundTrident", { force: true }); await sleep(120); check("planted trident zaps", await p.evaluate(() => document.getElementById("groundTrident").classList.contains("zap")));
       check("menu has the PvP category", (await p.evaluate(() => { document.getElementById("menuBtn").click(); return [...document.querySelectorAll("#tabs button")].map((t) => t.textContent).join("|"); })).includes("PvP"));
       await p.evaluate(() => document.body.classList.add("day")); await sleep(3300);

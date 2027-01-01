@@ -42,6 +42,5 @@ tree = Image.new("RGBA", (48, 64), (0, 0, 0, 0))
 for tx in range(3):
     for ty in range(2): tree.paste(leaves, (tx * 16, ty * 16))
 for ty in range(2): tree.paste(log, (16, 32 + ty * 16))
-to_svg("oak-tree", tree, tint=(175, 255, 105))
 
 # (the mace and totem are NOT imported: the pack has no flat image for them, so make_items.py draws them)
