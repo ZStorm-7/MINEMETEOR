@@ -301,20 +301,17 @@ html,body{overflow-x:hidden;max-width:100%}
 @media (prefers-reduced-motion:reduce){.toast{animation:none}.hearts.regen i,.xp.levelup .xp-fill,.xp.levelup .xp-level{animation:none}}
 
 /* a mace and a trident planted in the grass next to the diamond sword (click them!) */
-.ground-mace,.ground-trident{position:absolute;bottom:calc(100% - 26px);width:64px;height:128px;z-index:2;image-rendering:pixelated;cursor:pointer;transform-origin:50% 100%}
-.ground-mace{left:78%;filter:drop-shadow(0 0 6px #aab0d066)}
-.ground-trident{left:88%;filter:drop-shadow(0 0 6px #35c4b066)}
-.ground-mace:hover{filter:drop-shadow(0 0 10px #dfe4ff) brightness(1.1)}
+.ground-trident{position:absolute;bottom:calc(100% - 26px);width:64px;height:128px;z-index:2;image-rendering:pixelated;cursor:pointer;transform-origin:50% 100%}
+.ground-trident{left:84%;filter:drop-shadow(0 0 6px #35c4b066)}
 .ground-trident:hover{filter:drop-shadow(0 0 10px #5eead6) brightness(1.1)}
-.ground-mace.smash{animation:smash .75s steps(12)}
 @keyframes smash{0%,100%{transform:none}30%{transform:translateY(-80px) rotate(-6deg)}52%{transform:translateY(10px) scale(1.06,.9)}68%{transform:translateY(-8px)}84%{transform:translateY(2px)}}
 .ground-trident.zap{animation:zap .7s steps(7)}
 @keyframes zap{0%,100%{filter:drop-shadow(0 0 6px #35c4b066)}15%,45%,75%{filter:drop-shadow(0 0 22px #fff) brightness(2)}30%,60%{filter:drop-shadow(0 0 12px #5eead6)}}
 @media (max-width:640px){
-  .ground-mace,.ground-trident{width:48px;height:96px;bottom:calc(100% - 20px)}
-  .ground-mace{left:64%}.ground-trident{left:80%}
+  .ground-trident{width:48px;height:96px;bottom:calc(100% - 20px)}
+  .ground-trident{left:78%}
 }
-@media (prefers-reduced-motion:reduce){.ground-mace.smash,.ground-trident.zap{animation:none}}
+@media (prefers-reduced-motion:reduce){.ground-trident.zap{animation:none}}
 
 /* phone: leave room so the hotbar is visible without scrolling */
 @media (max-width:640px){
@@ -327,16 +324,14 @@ html,body{overflow-x:hidden;max-width:100%}
   .chips button{font-size:18px;padding:4px 6px;min-height:38px}
 }
 
-/* ===== v4: living Minecraft world (trees, flowers) ===== */
+/* ===== v4: living Minecraft world (flowers) ===== */
 .hero{position:relative}
 .titlewrap{position:relative;display:inline-block}
 
 .scenery{position:absolute;inset:0;pointer-events:none}
-.tree,.flower{position:absolute;image-rendering:pixelated;z-index:0}
-.tree{width:100px;bottom:calc(100% - 22px)}
-.t1{left:9%}.t2{left:57%;width:120px}.t3{left:93%;width:90px}
+.flower{position:absolute;image-rendering:pixelated;z-index:0}
 .flower{width:24px;bottom:calc(100% - 20px)}
-@media (max-width:640px){.tree{width:64px}.t2{width:76px;left:48%}.t3{display:none}.flower{width:18px}}
+@media (max-width:640px){.flower{width:18px}}
 
 /* the game UI always paints above the world scenery (trees, mobs) */
 .chat{position:relative;z-index:4}

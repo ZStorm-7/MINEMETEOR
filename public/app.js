@@ -645,15 +645,20 @@
     if (ms) tipTimer = setTimeout(hideTip, ms);
   }
   function hideTip() { tip.hidden = true; clearTimeout(tipTimer); }
+  let keyAsked = false;
   function select(i) {
-    sel = i;
+    sel = i; keyAsked = false;
     slots.forEach((b, k) => b.classList.toggle("sel", k === i));
   }
   // number keys pick a slot (like in the game), Enter asks about it; the mouse wheel over the hotbar scrolls through slots
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea, select, [contenteditable]")) return;
-    if (/^[1-9]$/.test(e.key)) { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); select(+e.key - 1); showTip(+e.key - 1, 2200); }   // blur: so Enter asks the slot instead of re-clicking a focused button
-    else if (e.key === "Enter" && sel >= 0 && !e.target.closest("button")) { closePanels(); explored(sel); ask(ITEMS[sel][3]); }
+    if (/^[1-9]$/.test(e.key)) {          // 1-9: pick the slot AND ask its question straight away
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      const i = +e.key - 1; if (i >= ITEMS.length) return;
+      select(i); keyAsked = true; showTip(i, 1800); closePanels(); explored(i); ask(ITEMS[i][3]);
+    }
+    else if (e.key === "Enter" && sel >= 0 && !keyAsked && !e.target.closest("button")) { closePanels(); explored(sel); ask(ITEMS[sel][3]); }   // Enter asks a slot picked with the mouse wheel
   });
   hotbar.addEventListener("wheel", (e) => { e.preventDefault(); const n = ((sel < 0 ? 0 : sel) + (e.deltaY > 0 ? 1 : -1) + ITEMS.length) % ITEMS.length; select(n); showTip(n, 1800); }, { passive: false });
 
@@ -703,28 +708,8 @@
     achieve("first", "Hello, Miner!", "sword");
   }
 
-  // the planted mace smashes (wind-burst ring + shake) and the trident calls lightning
-  const maceEl = document.getElementById("groundMace"), tridentEl = document.getElementById("groundTrident");
-  function shakeScene() {
-    const shaken = document.querySelectorAll(".chat, .hero");
-    shaken.forEach((el) => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); });
-    setTimeout(() => shaken.forEach((el) => el.classList.remove("shake")), 520);
-  }
-  maceEl.addEventListener("click", (e) => {
-    e.stopPropagation();
-    maceEl.classList.remove("smash"); void maceEl.offsetWidth; maceEl.classList.add("smash");
-    if (reduceMotion) return;
-    setTimeout(() => {                                          // impact: ring of wind + dust along the grass
-      const r = maceEl.getBoundingClientRect(), x = r.left + r.width / 2, y = surfaceY() - 2;
-      for (let i = 0; i < 36; i++) {
-        const a = (i / 36) * Math.PI * 2;
-        parts.push({ x, y, vx: Math.cos(a) * 8, vy: Math.sin(a) * 2.6 - 0.8, g: 0.04, life: 20, max: 20, size: 8, color: pick(["#ffffff", "#dff4ff", "#9fd8f0"]), fade: true });
-      }
-      for (let i = 0; i < 14; i++) parts.push({ floor: y + 4, bounce: true, x: x + rnd(-14, 14), y, vx: rnd(-3, 3), vy: rnd(-6, -2), g: 0.35, life: rnd(30, 60), max: 60, size: snap(rnd(4, 8)), color: pick(["#5fa83a", "#7a5539", "#8b5a2b"]) });
-      shakeScene();
-      if (!running) { running = true; requestAnimationFrame(stepFx); }
-    }, 380);
-  });
+  // the planted trident calls lightning
+  const tridentEl = document.getElementById("groundTrident");
   tridentEl.addEventListener("click", (e) => {
     e.stopPropagation();
     tridentEl.classList.remove("zap"); void tridentEl.offsetWidth; tridentEl.classList.add("zap");
