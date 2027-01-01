@@ -52,6 +52,7 @@
       "How does combat damage work, including cooldowns, crits, shields and armor toughness?",
       "Which potions should I bring to fight the Ender Dragon, and how do I brew them?",
       "How do I use a mace, trident and crossbow effectively?",
+      "How do bows, crossbows and shields work in PvP, and what enchantments should they have?",
       "What's the best armor trim and enchant setup for survival PvE?"
     ],
     "🔥 Nether & End": [
@@ -162,11 +163,20 @@
   function rich(el, text) {
     el.textContent = "";
     el.classList.add("rich");
-    let list = null, para = null, fence = null;
+    let list = null, para = null, fence = null, tbl = null;
+    const flushTable = () => {            // | a | b |  rows become a real table (cells go through inline(), so no raw HTML ever)
+      if (!tbl) return;
+      const rows = tbl.filter((r) => !/^\s*\|?[\s:|-]+\|?\s*$/.test(r) || !/-{2,}/.test(r)).map((r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+      const t = document.createElement("table"); t.className = "md-table";
+      rows.forEach((cells, i) => { const tr = document.createElement("tr"); cells.forEach((c) => { const td = document.createElement(i === 0 ? "th" : "td"); inline(td, c); tr.append(td); }); t.append(tr); });
+      const wrap = document.createElement("div"); wrap.className = "tbl-wrap"; wrap.append(t); el.append(wrap); tbl = null;
+    };
     for (const raw of String(text).replace(/\r/g, "").split("\n")) {
       if (fence) { if (/^\s*```/.test(raw)) fence = null; else fence.textContent += (fence.textContent ? "\n" : "") + raw; continue; }
       if (/^\s*```/.test(raw)) { list = para = null; const pre = document.createElement("pre"), code = document.createElement("code"); pre.append(code); el.append(pre); fence = code; continue; }
       const line = raw.trimEnd();
+      if (/^\s*\|.*\|\s*$/.test(line)) { list = para = null; (tbl ||= []).push(line); continue; }
+      flushTable();
       if (!line.trim()) { list = para = null; continue; }
       let m;
       if ((m = line.match(/^\s*#{1,4}\s+(.*)$/))) { list = para = null; const h = document.createElement("h4"); inline(h, m[1]); el.append(h); continue; }
@@ -179,6 +189,7 @@
       if (!para) { para = document.createElement("p"); el.append(para); } else para.append(document.createElement("br"));
       inline(para, line.trim());
     }
+    flushTable();
   }
   function addCopy(el, text) {
     const b = document.createElement("button");
@@ -230,8 +241,11 @@
   }
 
   // ---------- talking to the chat API (streamed newline-delimited JSON) ----------
+  let pendingQ = null;
   async function ask(message, retryEl) {
-    if (btn.disabled) return;   // one question at a time
+    if (btn.disabled) {          // one question at a time: remember this one and send it the moment the current answer is done
+      pendingQ = message; toast("Still answering", "I'll ask that next: " + message.slice(0, 40), "book"); return;
+    }
     const c = chat; // keep writing to this chat even if the reader switches away mid-answer
     const sent = Date.now();
     log.querySelectorAll(".chips").forEach((n) => n.remove());
@@ -300,6 +314,7 @@
     } finally {
       btn.disabled = false; hudBusy(false);
       save(); follow();
+      if (pendingQ) { const q = pendingQ; pendingQ = null; setTimeout(() => ask(q), 250); }
     }
   }
 
@@ -360,7 +375,10 @@
       open.addEventListener("click", () => { chat = c; store.current = c.id; save(); render(); closePanels(); });
       const del = document.createElement("button");
       del.type = "button"; del.className = "hist-del"; del.textContent = "✕"; del.title = "Delete chat";
+      let armed = 0;
       del.addEventListener("click", () => {
+        if (!armed) { armed = setTimeout(() => { armed = 0; del.textContent = "✕"; }, 3000); del.textContent = "Sure?"; return; }   // first click asks, second deletes
+        clearTimeout(armed);
         store.chats = store.chats.filter((x) => x.id !== c.id);
         if (chat.id === c.id) { chat = store.chats[0] || newChat(); store.current = chat.id; render(); }
         save(); renderHistory();
@@ -737,8 +755,9 @@
     boom(e.clientX, e.clientY, !!e.target.closest(".logo"));
   });
 
-  // navy night sky -> sky blue day after 60 seconds
-  setTimeout(() => document.body.classList.add("day"), 60000);
+  // day / night follows the visitor's own clock (day from 6:00 to 18:59)
+  const applySky = () => { const h = new Date().getHours(); document.body.classList.toggle("day", h >= 6 && h < 19); };
+  applySky(); setInterval(applySky, 60000);
 
   // clock: local time, icon follows the sky
   const clockTime = document.getElementById("clockTime");

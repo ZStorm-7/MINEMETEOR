@@ -354,3 +354,26 @@ html,body{overflow-x:hidden;max-width:100%}
 @media (max-width:640px){.slot{margin:1px}.hotbar{padding:3px;border-width:3px}}
 
 .pxi.wide{width:2.5em}
+
+/* tables in answers */
+.tbl-wrap{overflow-x:auto;margin:6px 0}
+.md-table{border-collapse:collapse;font:inherit;min-width:60%}
+.md-table th,.md-table td{border:2px solid #555;padding:3px 8px;text-align:left;vertical-align:top}
+.md-table th{background:#8b8b8b;color:#fff;text-shadow:2px 2px 0 #3f3f3f}
+
+/* phone: the clock scrolls with the page instead of floating over the Send button */
+@media (max-width:640px){.clock{position:absolute;top:8px;right:8px}}
+
+/* short screens: shrink the header and chat so the input row is never cut off */
+@media (max-height:720px){
+  .hero{padding-top:34px}
+  .logo{width:48px;height:48px}
+  .hero p{margin-top:6px;font-size:18px}
+  .log{min-height:18vh;max-height:32vh}
+}
+
+/* daytime readability: darker tagline, stronger title outline, clouds stay away from the title */
+body.day .hero p{color:#0b2a5b;text-shadow:2px 2px 0 #ffffffb0}
+body.day .hero h1{text-shadow:0 0 0 #000,3px 3px 0 #000,-2px -2px 0 #0008}
+body.day .cloud{opacity:.8;z-index:0}
+.hero{position:relative;z-index:3}

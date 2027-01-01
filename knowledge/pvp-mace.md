@@ -13,9 +13,9 @@ Extra damage per block fallen: 4 per block for the first 3 blocks, 2 per block f
 Wiki comparison against full Protection IV netherite armor from full health (critical hit): unenchanted mace needs about 30 blocks of fall, Breach IV about 19, Density V about 10. With Strength II: Breach IV about 13, Density V about 9.
 
 ## Mace enchantments
-Density: raises smash damage for every block fallen. Best for big falls. Cannot be combined with Breach.
+Density (max level V): adds 0.5 damage per block fallen for each level (Density V adds 2.5 per block), on top of the base smash damage. Best for big falls. Cannot be combined with Breach.
 Breach: each level makes the target's armor 15% less effective (Breach IV = -60%), which helps even without a smash. Great against netherite. Cannot be combined with Density.
-Wind Burst: after a smash attack it launches YOU back up so you can chain smashes. Only found as a level I book in ominous vaults (rare, 5.5%). It does not cancel fall damage the way a wind charge does.
+Wind Burst (max level III): after a smash attack it launches YOU back up so you can chain smashes; higher levels launch you higher and knock nearby entities back more. Found as books in ominous vaults in trial chambers (rare). It does not cancel fall damage the way a wind charge does.
 
 ## The wind charge trick (how people get height)
 Throw a wind charge at the ground and jump right before it explodes to be launched high, then fall onto your target with the mace. Player-thrown wind charges affect things within 2.4 blocks, have a 0.5 second cooldown, and 1 breeze rod makes 4 wind charges. Blast Protection reduces the height you get.
