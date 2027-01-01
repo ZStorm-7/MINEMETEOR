@@ -5,7 +5,7 @@ const knowledge = require("../lib/knowledge");
 module.exports = async (req, res) => {
   res.setHeader("Content-Type", "application/json");
   const list = chain();
-  const out = { ok: hasKey(), answeringWith: list[0] ? list[0].name : "none", chain: list, keysFound: configured(), taught: knowledge.count() };
+  const out = { ok: hasKey(), answeringWith: list[0] ? list[0].name : "none", chain: list, keysFound: configured(), taught: knowledge.count(), build: (process.env.VERCEL_GIT_COMMIT_SHA || "local").slice(0, 7) };
   if (hasKey() && /(^|&)live=1/.test(String(req.url).split("?")[1] || "")) {
     out.tests = await Promise.all(list.map((p) => probe(p.id)));
     out.live = out.tests.some((t) => t.ok) ? "ok" : "failed";

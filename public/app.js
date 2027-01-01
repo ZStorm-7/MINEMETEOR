@@ -726,14 +726,10 @@
   });
 
   // ---------- living world: splash text, live version label, clickable mobs ----------
-  const SPLASHES = ["Ask anything!", "Spear mace PvP!", "Also try Terraria!", "Don't dig straight down!", "Punch a tree!", "Sssss... boom!", "Now with a hotbar!", "Lunge III!", "Mace smash!",
-    "Deep Freeze is out!", "Snowballs push players now!", "Creeper? Aw man!", "100% pixels!", "The Sift is coming!", "Mending or bust!", "Unofficial and proud!", "Trident: Riptide!", "Wind charge jump!", "Beware the frostbite!"];
-  const splashEl = document.getElementById("splash"), verLabel = document.getElementById("verLabel");
-  splashEl.textContent = pick(SPLASHES);
+  const verLabel = document.getElementById("verLabel");
   fetch("/api/version").then((r) => (r.ok ? r.json() : null)).then((v) => {
     if (!v || !v.release) return;
     verLabel.textContent = "up to date with Minecraft " + v.release;
-    if (Math.random() < 0.5) splashEl.textContent = v.release + " is out!";
   }).catch(() => {});
 
   document.querySelectorAll(".mob").forEach((m) => {
