@@ -31,3 +31,6 @@ TNT in water: put sand above the TNT before lighting it, or place TNT on a press
 Desert temples, blacksmith villages and ruined portals all have faster-looting tricks (mine the chest with a gold axe, mine a log to loot the chest without entering the building).
 Lava pearls: chunk borders help you judge distance and direction underground, and looking straight up in third person removes the lava effect. Avoid blind pearl throws.
 With 8 iron from a village you can make shears instead of a shovel to get building blocks from leaves.
+
+## Where to find speedrunning servers, communities and leaderboards
+Official leaderboards and category rules for Minecraft Java are on speedrun.com (speedrun.com/mc); the Minecraft Wiki is NOT a leaderboard. To practise against other runners, MCSR Ranked (mcsrranked.com) is a community-run ranked mode where players race the same seed in live 1v1 matches on Java. Most speedrunners chat on the Minecraft Speedrunning Discord, which is linked from the speedrun.com/mc page. If a user needs a specific server IP, tell them to check those pages for the current details, since communities and links change.

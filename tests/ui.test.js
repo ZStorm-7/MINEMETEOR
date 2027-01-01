@@ -42,13 +42,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       if (o.isMobile) check("hotbar fully visible without scrolling", m.hotbarBottom <= m.H, `${m.hotbarBottom}/${m.H}`);
       check("hotbar: 9 slots with icons, tappable size, not covered by scenery", m.slots === 9 && m.icons && m.slotW >= 30 && m.hotbarOnTop, `${m.slotW}px`);
       check("10 hearts + 10 hunger icons", m.hearts === 10 && m.food === 10);
-      check("heading is FindCraft, 6 quick-question buttons", m.h1 === "FindCraft" && m.chips === 6);
+      check("heading is FindCraft, 7 main topic buttons", m.h1 === "FindCraft" && m.chips === 7);
       check("live version label", /Minecraft 26\.4\.1/.test(m.ver), m.ver);
       check("planted trident drawn, no trees, no planted mace, no mobs", m.plant && m.treeCount === 0 && m.mobCount === 0);
       if (OUT) await p.screenshot({ path: `${OUT}/ui-${label.split(" ")[0]}-1-start.png` });
 
       // chat: quick button -> typing indicator -> formatted, safe answer
-      await p.click(".chips button >> nth=0"); await sleep(300);
+      await p.click(".chips button >> nth=0"); await sleep(200);
+      check("a topic opens its sub-topics (with a Back button)", (await p.locator(".chips.sub button").count()) >= 6 && (await p.locator(".chips .back").count()) === 1);
+      await p.click(".chips.sub button >> nth=0"); await sleep(300);
       check("typing indicator while waiting; chips disappear", (await p.locator(".typing .pick-swing").count()) === 1 && (await p.locator(".chips").count()) === 0);
       await p.waitForSelector(".msg.bot .copy-btn", { timeout: 15000 });
       const r = await p.evaluate(() => { const e = [...document.querySelectorAll(".msg.bot")].pop(); const q = (s) => e.querySelectorAll(s).length; return { strong: q("strong"), li: q("li"), code: q("code"), pre: q("pre"), h4: q("h4"), em: q("em"), th: q("th"), td: q("td"), rawbar: /\|---/.test(e.textContent), img: q("img"), xss: !!window.__xss, typing: !!e.querySelector(".typing") }; });

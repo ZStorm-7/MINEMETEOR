@@ -93,7 +93,7 @@
   };
   const btn = form.querySelector("button.send");
   // Minecraft-style pixel icons instead of emoji (our own original art in /items)
-  const PIX = { "⚔": "sword", "🔨": "mace", "🔱": "spear-mace", "❤": "heart", "💎": "diamond", "🆕": "nether-star", "🖥": "chest", "🏝": "grass-block", "📦": "chest", "⛏": "pickaxe-icon", "📜": "book", "🔍": "diamond", "✨": "nether-star" };
+  const PIX = { "⚔": "sword", "🔨": "mace", "🔱": "spear-mace", "❤": "heart", "💎": "diamond", "🆕": "nether-star", "🖥": "chest", "🏝": "grass-block", "📦": "chest", "⛏": "pickaxe-icon", "📜": "book", "🔍": "diamond", "✨": "nether-star", "⏱": "ender-pearl" };
   const PIXRE = new RegExp("(" + Object.keys(PIX).join("|") + ")[\\uFE0F]?", "g");
   function pix(el, text) {                       // puts text in el, swapping known emoji for pixel-art <img>
     el.textContent = "";
@@ -103,9 +103,65 @@
     });
     return el;
   }
-  const GREETING = "Hey miner! I'm FindCraft. Ask anything, or use your hotbar!";
-  const CHIPS = [["🔱 Spear Mace PvP", "How do I play spear mace PvP?"], ["🔨 Mace PvP basics", "How do I use a mace in PvP?"], ["❤ How Lifesteal works", "How does Lifesteal SMP work?"],
-    ["💎 Find diamonds", "Where is the best place to find diamonds?"], ["🆕 Latest version", "What is the latest Minecraft version?"], ["🖥 Is Hypixel online?", "Is mc.hypixel.net online?"]];
+  const GREETING = "Hey miner! I'm FindCraft. Pick a topic below, use your hotbar, or just ask!";
+  // start screen: main topics, each opens its own sub-topics (a sub-topic asks the question right away)
+  const TOPICS = [
+    ["⚔ PvP Guide", [
+      ["Sword PvP", "How do I win at sword PvP? Explain w-tap, s-tap, hit-select and the best enchantments."],
+      ["Axe & shield", "How does axe and shield PvP work? Explain shield breaking, cooldowns and stun slams."],
+      ["Mace PvP", "How do I use a mace in PvP? Explain smash attacks, Density, Breach and Wind Burst."],
+      ["Spear PvP", "How does the spear work in PvP? Explain jab vs charge attacks and the Lunge enchantment."],
+      ["Spear + Mace", "How do I play spear mace PvP? Explain the kit and a sensible game plan."],
+      ["Crystal PvP", "How does crystal PvP work, and why do many SMPs ban it?"],
+      ["Pot, UHC & cart", "What are pot PvP, UHC and cart PvP, and how do they differ?"],
+      ["Projectiles", "How do bows, crossbows, tridents, wind charges and ender pearls work in PvP?"],
+      ["PvP slang", "What do PvP terms like w-tap, s-tap, hit-select, stun slam and combo mean?"],
+      ["Best kits", "What are all the PvP kit types (sword, axe, SMP, crystal, pot, UHC, cart, mace, spear)?"]]],
+    ["⏱ Speedrunning", [
+      ["How it works", "What is Minecraft speedrunning, and what are the main categories like any% and glitchless?"],
+      ["Beginner route", "What is a good beginner route for a Minecraft any% glitchless speedrun?"],
+      ["Bartering & pearls", "How do I barter efficiently for ender pearls and blaze rods in a speedrun?"],
+      ["Nether & stronghold", "How do fast Nether portals, blind travel and finding the stronghold work in a speedrun?"],
+      ["Dragon fight", "What is the fastest way to kill the Ender Dragon in a speedrun, and how do beds work?"],
+      ["Hidden tech", "What hidden tech and tricks do top speedrunners use?"],
+      ["Speedrun servers", "Where can I find Minecraft speedrunning servers, communities and leaderboards?"],
+      ["Setup & rules", "How do I set up for speedrunning, and which mods and rules are allowed?"]]],
+    ["🏝 Servers & SMPs", [
+      ["Lifesteal", "How does Lifesteal SMP work?"],
+      ["Join an SMP", "How do I join an SMP, and what should I do before applying?"],
+      ["Is a server online?", "Is mc.hypixel.net online?"],
+      ["Hypixel", "What is Hypixel, and what game modes does it have?"],
+      ["PvP servers", "What are good public servers for PvP practice?"],
+      ["Bedrock servers", "What are good Bedrock servers to play on?"],
+      ["Server rules & tips", "What are common SMP rules, and how do I avoid getting banned?"]]],
+    ["💎 Survival Toolkit", [
+      ["Find diamonds", "Where is the best place to find diamonds?"],
+      ["Get netherite", "How do I get netherite fast, and how do I upgrade gear?"],
+      ["Enchanting", "How does enchanting work, and what are the best enchantments for tools and armor?"],
+      ["Farming & food", "What are the best early farms and food sources?"],
+      ["Villager trading", "How do villager trading and the trading hall work?"],
+      ["Nether & End", "What should I prepare before going to the Nether and the End?"],
+      ["Redstone basics", "What are the redstone basics for beginners?"]]],
+    ["📦 Crafting & Items", [
+      ["Anvil", "What are all the ingredients and the exact crafting recipe for an anvil, and how do I repair it?"],
+      ["Smithing table", "How do I craft and use a smithing table, and how do netherite upgrades work step by step?"],
+      ["Enchanting table", "What is the full recipe for an enchanting table and how many bookshelves do I need for level 30?"],
+      ["Copper", "Which recipes use copper, and how do I stop copper from oxidizing?"],
+      ["Mace & trident", "How do I get a mace, a spear and a trident?"],
+      ["Elytra & fireworks", "How do I get an elytra, repair it and use fireworks?"]]],
+    ["📜 Mods & Packs", [
+      ["Best mods", "What are the best mods and where do I download them safely?"],
+      ["Shaders", "How do I install shaders, and which are good for low-end PCs?"],
+      ["Resource packs", "What are good PvP and survival resource packs and how do I install one?"],
+      ["Modpacks", "What are good modpacks for survival and for PvP?"],
+      ["Performance", "How do I boost FPS in Minecraft with mods like Sodium?"]]],
+    ["🆕 What's New", [
+      ["Latest version", "What is the latest Minecraft version?"],
+      ["Deep Freeze (26.4)", "What does the 26.4 Deep Freeze game drop add?"],
+      ["Latest snapshot", "What is the newest snapshot and what does it change?"],
+      ["Release dates", "When was the latest Minecraft version released?"],
+      ["Frostbites & ice", "What are frostbites, ice balls and the Freezing effect in 26.4?"]]],
+  ];
 
   // ---------- chat history (localStorage) ----------
   const KEY = "mm-chats-v1";
@@ -215,11 +271,26 @@
   }
   function showChips() {
     const w = document.createElement("div"); w.className = "chips";
-    CHIPS.forEach(([label, q]) => {
-      const b = document.createElement("button"); b.type = "button"; pix(b, label);
-      b.addEventListener("click", () => { closePanels(); ask(q); });
-      w.appendChild(b);
-    });
+    const home = () => {
+      w.textContent = ""; w.classList.remove("sub");
+      TOPICS.forEach(([label, subs]) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "topic"; pix(b, label);
+        b.addEventListener("click", () => open(label, subs));
+        w.appendChild(b);
+      });
+    };
+    const open = (label, subs) => {
+      w.textContent = ""; w.classList.add("sub");
+      const h = document.createElement("div"); h.className = "chips-head"; pix(h, label + " - pick one:"); w.appendChild(h);
+      subs.forEach(([name, q]) => {
+        const b = document.createElement("button"); b.type = "button"; b.textContent = name;
+        b.addEventListener("click", () => { closePanels(); ask(q); });
+        w.appendChild(b);
+      });
+      const back = document.createElement("button"); back.type = "button"; back.className = "back"; back.textContent = "◀ All topics";
+      back.addEventListener("click", home); w.appendChild(back);
+    };
+    home();
     log.appendChild(w);
   }
   function friendly(raw) {
