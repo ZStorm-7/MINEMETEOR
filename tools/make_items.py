@@ -477,9 +477,91 @@ def trident():
     im.outline(); return im
 
 
+# ---------------------------------------------------------------- v3: heavy-core mace on a breeze rod, blocky trees
+ROD3 = ["#fff0b0", "#e2b95a", "#9c742f"]      # breeze rod: light / body / shadow
+CORE = {"hi": "#c5cbd9", "lit": "#98a0b3", "body": "#737b8f", "dark": "#4a5066", "deep": "#2b3040"}
+
+
+def heavy_core(im, x, y, n):
+    """an n x n block of 'heavy core': bevelled edges and a sunken square in the middle (concentric squares)"""
+    for i in range(n):
+        for j in range(n):
+            im.put(x + i, y + j, CORE["body"])
+    for i in range(n):
+        im.put(x + i, y, CORE["hi"]); im.put(x, y + i, CORE["hi"])                  # lit top + left edge
+        im.put(x + i, y + n - 1, CORE["dark"]); im.put(x + n - 1, y + i, CORE["dark"])   # shadowed bottom + right edge
+    for i in range(1, n - 1):
+        im.put(x + i, y + 1, CORE["lit"]); im.put(x + 1, y + i, CORE["lit"])
+    m = n // 2
+    for i in range(2, n - 2):                                                        # sunken ring
+        im.put(x + i, y + 2, CORE["dark"]); im.put(x + 2, y + i, CORE["dark"])
+        im.put(x + i, y + n - 3, CORE["lit"]); im.put(x + n - 3, y + i, CORE["lit"])
+    for i in range(3, n - 3):
+        for j in range(3, n - 3):
+            im.put(x + i, y + j, CORE["deep"])
+    if n >= 8: im.put(x + 3, y + 3, CORE["dark"])
+
+
+def mace():
+    im = Img()
+    band(im, 7, 9, 1, 15, ROD3[:2])                               # breeze rod handle
+    im.put(5, 10, ROD3[2]); im.put(6, 10, ROD3[2]); im.put(3, 12, ROD3[2]); im.put(4, 12, ROD3[2]); im.put(1, 14, ROD3[2]); im.put(2, 14, ROD3[2])   # rod rings
+    heavy_core(im, 7, 1, 8)                                       # the heavy core head
+    for x in range(8, 14): im.put(x, 0, CORE["dark"])             # capped top
+    for x, y in [(6, 8), (6, 9), (7, 9), (8, 9)]: im.put(x, y, ROD3[0] if x < 7 else ROD3[1])     # rod collar under the head
+    im.outline(); return im
+
+
+def mace_planted():
+    im = Img(16, 32)
+    for y in range(14, 32):                                       # breeze rod sunk into the ground
+        im.put(6, y, ROD3[0]); im.put(7, y, ROD3[1]); im.put(8, y, ROD3[1]); im.put(9, y, ROD3[2])
+        if y % 4 == 1: im.put(7, y, ROD3[2]); im.put(8, y, ROD3[2])
+    for x in range(5, 11): im.put(x, 13, ROD3[1]); im.put(x, 14, ROD3[2])     # collar
+    heavy_core(im, 3, 3, 10)
+    for x in range(4, 12): im.put(x, 2, CORE["dark"])
+    im.outline(); return im
+
+
+def oak_tree():
+    im = Img(24, 32)
+    for y in range(16, 32):                                       # trunk with bark stripes
+        for x in range(9, 15):
+            im.put(x, y, "#6b4a2b" if x % 3 else "#54381f")
+        im.put(9, y, "#8a6238")
+    cells = [(0, 1), (1, 0), (2, 0), (3, 1), (0, 2), (1, 1), (2, 1), (3, 2), (1, 2), (2, 2), (0, 3), (3, 3), (1, 3), (2, 3)]
+    shades = ["#4f9d3a", "#3f8a2d", "#5fb046", "#357a27"]
+    for k, (cx, cy) in enumerate(cells):                          # leaves: a cluster of 6x5 cubes, each with a lit top-left
+        ox, oy = cx * 6, cy * 4
+        base = shades[(cx * 7 + cy * 3 + k) % 4]
+        for x in range(ox, ox + 6):
+            for y in range(oy, oy + 4):
+                im.put(x, y, base)
+        for x in range(ox, ox + 6): im.put(x, oy, mix(base, "#ffffff", 0.18))
+        for y in range(oy, oy + 4): im.put(ox, y, mix(base, "#ffffff", 0.18))
+        for x in range(ox, ox + 6): im.put(x, oy + 3, mix(base, "#000000", 0.3))
+        for y in range(oy, oy + 4): im.put(ox + 5, y, mix(base, "#000000", 0.3))
+    return im
+
+
+def grass_block():
+    im = Img(16, 16)
+    for x in range(1, 15):
+        for y in range(2, 15):
+            im.put(x, y, "#7a5230" if (x * 3 + y * 5) % 7 else "#6a4526")
+    for x in range(1, 15):
+        for y in range(2, 6):
+            im.put(x, y, "#5aa33f" if (x + y * 2) % 5 else "#4a8f33")
+        im.put(x, 6, "#5aa33f" if x % 3 else "#7a5230")
+    for x in range(1, 15): im.put(x, 2, "#8fd46a")
+    for y in range(2, 15): im.put(1, y, mix(im.p[(1, y)], "#ffffff", 0.2)); im.put(14, y, mix(im.p[(14, y)], "#000000", 0.3))
+    for x in range(1, 15): im.put(x, 14, mix(im.p[(x, 14)], "#000000", 0.3))
+    im.outline(); return im
+
+
 FILES = {"sword": sword, "mace": mace, "spear": spear, "trident": trident, "wind-charge": wind_charge, "elytra": elytra, "totem": totem,
          "ender-pearl": ender_pearl, "golden-apple": golden_apple, "mace-planted": mace_planted, "trident-planted": trident_planted,
-         "diamond": diamond, "book": book, "chest": chest, "grass-block": grass_block, "nether-star": nether_star, "pickaxe-icon": pickaxe_icon, "pig": pig, "cow": cow, "sheep": sheep, "creeper": creeper, "zombie": zombie, "oak-tree": oak_tree, "poppy": poppy, "dandelion": dandelion,
+         "diamond": diamond, "book": book, "chest": chest, "grass-block": grass_block, "nether-star": nether_star, "pickaxe-icon": pickaxe_icon, "oak-tree": oak_tree, "poppy": poppy, "dandelion": dandelion,
          "heart": lambda: heart(True), "heart-empty": lambda: heart(False), "food": lambda: food(True), "food-empty": lambda: food(False)}
 
 if __name__ == "__main__":
