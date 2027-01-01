@@ -725,35 +725,12 @@
     if (!running) { running = true; requestAnimationFrame(stepFx); }
   });
 
-  // ---------- living world: splash text, live version label, clickable mobs ----------
+  // ---------- live version label ----------
   const verLabel = document.getElementById("verLabel");
   fetch("/api/version").then((r) => (r.ok ? r.json() : null)).then((v) => {
     if (!v || !v.release) return;
     verLabel.textContent = "up to date with Minecraft " + v.release;
   }).catch(() => {});
-
-  document.querySelectorAll(".mob").forEach((m) => {
-    m.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const kind = m.dataset.kind, r = m.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * 0.4;
-      if (kind === "creeper") {                                  // hisss... then BOOM, and it respawns a while later
-        if (m.classList.contains("swell") || m.classList.contains("gone")) return;
-        m.classList.add("swell");
-        setTimeout(() => {
-          m.classList.remove("swell"); m.classList.add("gone");
-          boom(x, y, false); if (!reduceMotion) shakeScene();
-          setTimeout(() => m.classList.remove("gone"), 9000);
-        }, reduceMotion ? 0 : 800);
-        return;
-      }
-      m.classList.remove("hop"); void m.offsetWidth; m.classList.add("hop");
-      setTimeout(() => m.classList.remove("hop"), 600);
-      if (reduceMotion) return;
-      for (let i = 0; i < 9; i++) parts.push({ x: x + rnd(-16, 16), y: y - 10, vx: rnd(-0.8, 0.8), vy: rnd(-2.8, -1.2), g: 0.04, life: 36, max: 36, size: 8,
-        color: kind === "zombie" ? pick(["#5e9c4a", "#3a5a2a"]) : pick(["#ff4d6d", "#ff8fa3", "#ff2b4d"]), shrink: true });
-      if (!running) { running = true; requestAnimationFrame(stepFx); }
-    });
-  });
 
   // click empty sky/background = small boom; click the logo = BIG boom
   document.addEventListener("click", (e) => {
