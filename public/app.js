@@ -92,18 +92,18 @@
   };
   const btn = form.querySelector("button.send");
   // Minecraft-style pixel icons instead of emoji (our own original art in /items)
-  const PIX = { "⚔": "sword", "🔨": "mace", "❤": "heart", "💎": "diamond", "🆕": "nether-star", "🖥": "chest", "🏝": "grass-block", "📦": "chest", "⛏": "pickaxe-icon", "📜": "book", "🔍": "diamond", "✨": "nether-star" };
+  const PIX = { "⚔": "sword", "🔨": "mace", "🔱": "spear-mace", "❤": "heart", "💎": "diamond", "🆕": "nether-star", "🖥": "chest", "🏝": "grass-block", "📦": "chest", "⛏": "pickaxe-icon", "📜": "book", "🔍": "diamond", "✨": "nether-star" };
   const PIXRE = new RegExp("(" + Object.keys(PIX).join("|") + ")[\\uFE0F]?", "g");
   function pix(el, text) {                       // puts text in el, swapping known emoji for pixel-art <img>
     el.textContent = "";
     String(text).split(PIXRE).forEach((part, i) => {
-      if (i % 2 === 1) { const im = document.createElement("img"); im.src = "items/" + PIX[part] + ".svg"; im.alt = ""; im.className = "pxi"; el.appendChild(im); }
+      if (i % 2 === 1) { const im = document.createElement("img"); im.src = "items/" + PIX[part] + ".svg"; im.alt = ""; im.className = "pxi" + (PIX[part] === "spear-mace" ? " wide" : ""); el.appendChild(im); }
       else if (part) el.appendChild(document.createTextNode(part));
     });
     return el;
   }
   const GREETING = "Hey miner! I'm FindCraft. Ask anything, or use your hotbar!";
-  const CHIPS = [["⚔ Spear Mace PvP", "How do I play spear mace PvP?"], ["🔨 Mace PvP basics", "How do I use a mace in PvP?"], ["❤ How Lifesteal works", "How does Lifesteal SMP work?"],
+  const CHIPS = [["🔱 Spear Mace PvP", "How do I play spear mace PvP?"], ["🔨 Mace PvP basics", "How do I use a mace in PvP?"], ["❤ How Lifesteal works", "How does Lifesteal SMP work?"],
     ["💎 Find diamonds", "Where is the best place to find diamonds?"], ["🆕 Latest version", "What is the latest Minecraft version?"], ["🖥 Is Hypixel online?", "Is mc.hypixel.net online?"]];
 
   // ---------- chat history (localStorage) ----------
@@ -581,7 +581,7 @@
 
   // ---------- Minecraft HUD: hotbar of quick questions, hearts, hunger, XP + levels, advancement toasts ----------
   const ITEMS = [
-    ["sword", "Netherite Sword", "Sword PvP & enchants", "What are the best sword enchantments, and how do I win at sword PvP?"],
+    ["sword", "Iron Sword", "Sword PvP & enchants", "What are the best sword enchantments, and how do I win at sword PvP?"],
     ["mace", "Mace", "Smash attacks, Density & Breach", "How do I use a mace in PvP? Explain smash attacks, Density, Breach and Wind Burst."],
     ["spear", "Netherite Spear", "Jab, charge & Lunge", "How does the spear work? Explain jab vs charge attacks and the Lunge enchantment, and how Spear Mace PvP is played."],
     ["trident", "Trident", "Riptide, Loyalty & Channeling", "How do I get a trident, and what do Riptide, Loyalty and Channeling do?"],

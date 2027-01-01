@@ -352,3 +352,5 @@ html,body{overflow-x:hidden;max-width:100%}
 .slot img{width:88%;height:88%;margin:6%}
 .slot .num{font-size:clamp(10px,1.6vw,16px);right:4px;bottom:1px}
 @media (max-width:640px){.slot{margin:1px}.hotbar{padding:3px;border-width:3px}}
+
+.pxi.wide{width:2.5em}
