@@ -43,3 +43,29 @@ for tx in range(3):
     for ty in range(2): tree.paste(leaves, (tx * 16, ty * 16))
 for ty in range(2): tree.paste(log, (16, 32 + ty * 16))
 to_svg("oak-tree", tree, tint=(175, 255, 105))
+
+# mace = the pack's heavy-core block (head) on the pack's rod texture (handle); the pack has no flat mace or totem image
+core = load("block/heavy_core.png")
+rod = load("item/blaze_rod.png") if os.path.exists(os.path.join(T, "item/blaze_rod.png")) else None
+if rod is not None:                                              # breeze-rod colours: recolour the rod's light/dark pattern to pale tan
+    for y in range(16):
+        for x in range(16):
+            r, g, b, a = rod.getpixel((x, y))
+            if a:
+                v = (r + g + b) / 3 / 255
+                rod.putpixel((x, y), (int(150 + 105 * v), int(112 + 100 * v), int(50 + 80 * v), a))
+if rod is not None:
+    m = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    m.paste(rod, (-2, 3), rod)                                   # rod shifted down-left, handle end stays in frame
+    head = core.resize((9, 9), Image.BOX)
+    m.paste(head, (6, 0), head)
+    to_svg("mace", m)
+    vr = rod.rotate(45, resample=Image.NEAREST, expand=False)   # planted: vertical rod + big head
+    shaft = Image.new("RGBA", (16, 32), (0, 0, 0, 0))
+    cols = [rod.getpixel((x, y)) for x in range(16) for y in range(16) if rod.getpixel((x, y))[3] > 200]
+    mid = sorted(cols, key=lambda c: sum(c[:3]))
+    lo, md, hi = mid[len(mid) // 6], mid[len(mid) // 2], mid[-len(mid) // 6]
+    for y in range(13, 32):
+        for x, c in zip((6, 7, 8, 9), (hi, md, md, lo)): shaft.putpixel((x, y), c)
+    big = core.resize((12, 12), Image.BOX); shaft.paste(big, (2, 2), big)
+    to_svg("mace-planted", shaft)
