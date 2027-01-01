@@ -98,12 +98,12 @@
   function pix(el, text) {                       // puts text in el, swapping known emoji for pixel-art <img>
     el.textContent = "";
     String(text).split(PIXRE).forEach((part, i) => {
-      if (i % 2 === 1) { const im = document.createElement("img"); im.src = "items/" + PIX[part] + ".svg"; im.alt = ""; im.className = "pxi" + (PIX[part] === "spear-mace" ? " wide" : ""); el.appendChild(im); }
+      if (i % 2 === 1) { const im = document.createElement("img"); im.src = "items/" + PIX[part] + ".svg"; im.alt = ""; im.setAttribute("aria-hidden", "true"); im.className = "pxi" + (PIX[part] === "spear-mace" ? " wide" : ""); el.appendChild(im); }
       else if (part) el.appendChild(document.createTextNode(part));
     });
     return el;
   }
-  const GREETING = "Hey miner! I'm FindCraft. Pick a topic below, use your hotbar, or just ask!";
+  const GREETING = "Hey miner! Pick a topic, or just ask!";
   // start screen: main topics, each opens its own sub-topics (a sub-topic asks the question right away)
   const TOPICS = [
     ["⚔ PvP Guide", [
@@ -133,6 +133,7 @@
       ["Hypixel", "What is Hypixel, and what game modes does it have?"],
       ["PvP servers", "What are good public servers for PvP practice?"],
       ["Bedrock servers", "What are good Bedrock servers to play on?"],
+      ["SMP whitelist", "How to set up an SMP whitelist?"],
       ["Server rules & tips", "What are common SMP rules, and how do I avoid getting banned?"]]],
     ["💎 Survival Toolkit", [
       ["Find diamonds", "Where is the best place to find diamonds?"],
@@ -148,12 +149,14 @@
       ["Enchanting table", "What is the full recipe for an enchanting table and how many bookshelves do I need for level 30?"],
       ["Copper", "Which recipes use copper, and how do I stop copper from oxidizing?"],
       ["Mace & trident", "How do I get a mace, a spear and a trident?"],
+      ["Crafter block", "How do I craft a Crafter?"],
       ["Elytra & fireworks", "How do I get an elytra, repair it and use fireworks?"]]],
     ["📜 Mods & Packs", [
       ["Best mods", "What are the best mods and where do I download them safely?"],
       ["Shaders", "How do I install shaders, and which are good for low-end PCs?"],
       ["Resource packs", "What are good PvP and survival resource packs and how do I install one?"],
       ["Modpacks", "What are good modpacks for survival and for PvP?"],
+      ["Fabric performance", "Best performance mods for Fabric?"],
       ["Performance", "How do I boost FPS in Minecraft with mods like Sodium?"]]],
     ["🆕 What's New", [
       ["Latest version", "What is the latest Minecraft version?"],
@@ -338,7 +341,7 @@
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, history: c.msgs.slice(-21, -1).map((m) => ({ role: m.r === "user" ? "user" : "assistant", text: m.t })) }),
+        body: JSON.stringify({ message, edition, history: c.msgs.slice(-21, -1).map((m) => ({ role: m.r === "user" ? "user" : "assistant", text: m.t })) }),
       });
       if (!res.ok) {
         let detail = "";
@@ -439,6 +442,7 @@
     top.type = "button"; top.className = "hist-new"; top.textContent = "＋ New chat";
     top.addEventListener("click", () => { chat = newChat(); render(); closePanels(); });
     hist.appendChild(top);
+    const note = document.createElement("p"); note.className = "hist-note"; note.textContent = "Chats are saved only in this browser (local storage). Clearing site data or switching devices removes them."; hist.appendChild(note);
     store.chats.filter((c) => c.msgs.length).forEach((c) => {
       const row = document.createElement("div");
       row.className = "hist-row" + (c.id === chat.id ? " current" : "");
@@ -575,7 +579,7 @@
     document.documentElement.classList.add("has-cursor");
     let curName = "pickaxe";
     try { const s = localStorage.getItem("mm-cursor"); if (CURSORS[s]) curName = s; } catch {}
-    const pick = document.createElement("img");
+    const pick = document.createElement("img"); pick.alt = ""; pick.setAttribute("aria-hidden", "true");
     pick.alt = ""; pick.className = "pick";
     document.body.appendChild(pick);
     const cbtn = document.createElement("button");
@@ -688,11 +692,17 @@
   let sel = -1, tipTimer = 0;
   const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  // Java / Bedrock pill: remembered in this browser and sent with every question
+  let edition = lsGet("fc-edition", "java") === "bedrock" ? "bedrock" : "java";
+  const edBtns = [...document.querySelectorAll("#edition button")];
+  const paintEdition = () => edBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ed === edition)));
+  edBtns.forEach((b) => b.addEventListener("click", () => { edition = b.dataset.ed; lsSet("fc-edition", edition); paintEdition(); }));
+  paintEdition();
 
   const slots = ITEMS.map(([icon, name, sub, q], i) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "slot"; b.setAttribute("aria-label", `${name}: ${sub} (press ${i + 1})`);
-    const img = document.createElement("img"); img.src = `items/${icon}.svg`; img.alt = ""; img.width = 16; img.height = 16; img.draggable = false;
+    const img = document.createElement("img"); img.src = `items/${icon}.svg`; img.alt = ""; img.setAttribute("aria-hidden", "true"); img.width = 16; img.height = 16; img.draggable = false;
     const num = document.createElement("span"); num.className = "num"; num.textContent = i + 1;
     b.append(img, num);
     b.addEventListener("mouseenter", () => showTip(i, 0));
@@ -757,7 +767,7 @@
   const levelOf = (n) => { let l = 0, need = 3; while (n >= need) { n -= need; l++; need = 3 + l; } return [l, n / need]; };
   function paintXp(flash) {
     const [l, frac] = levelOf(xp);
-    xpFill.style.width = Math.round(frac * 100) + "%"; xpLevel.textContent = l; xpEl.setAttribute("aria-valuenow", Math.round(frac * 100));
+    xpFill.style.width = Math.round(frac * 100) + "%"; xpLevel.textContent = l; xpLevel.hidden = !(l > 0); xpEl.setAttribute("aria-valuenow", Math.round(frac * 100));
     if (flash) { xpEl.classList.remove("levelup"); void xpEl.offsetWidth; xpEl.classList.add("levelup"); }
     return l;
   }
@@ -765,7 +775,7 @@
   const adv = new Set(lsGet("fc-adv", []));
   function toast(title, text, icon) {
     const t = document.createElement("div"); t.className = "toast";
-    const ic = document.createElement("div"); ic.className = "ic"; const im = document.createElement("img"); im.src = `items/${icon}.svg`; im.alt = ""; ic.appendChild(im);
+    const ic = document.createElement("div"); ic.className = "ic"; const im = document.createElement("img"); im.src = `items/${icon}.svg`; im.alt = ""; im.setAttribute("aria-hidden", "true"); ic.appendChild(im);
     const body = document.createElement("div"); const b = document.createElement("b"); b.textContent = title; const sp = document.createElement("span"); sp.textContent = text; body.append(b, sp);
     t.append(ic, body); toasts.appendChild(t);
     setTimeout(() => t.remove(), 4900);
@@ -815,7 +825,7 @@
   const verLabel = document.getElementById("verLabel");
   fetch("/api/version").then((r) => (r.ok ? r.json() : null)).then((v) => {
     if (!v || !v.release) return;
-    verLabel.textContent = "up to date with Minecraft " + v.release;
+    verLabel.textContent = "Supports Java & Bedrock \u00b7 up to date with Minecraft " + v.release;
   }).catch(() => {});
 
   // click empty sky/background = small boom; click the logo = BIG boom
@@ -834,7 +844,7 @@
   const clockIcon = document.getElementById("clockIcon");
   function tick() {
     clockTime.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    clockIcon.textContent = document.body.classList.contains("day") ? "☀️" : "🌙";
+    clockIcon.src = document.body.classList.contains("day") ? "items/sun-icon.svg" : "items/moon-icon.svg";
   }
   tick(); setInterval(tick, 1000);
 
