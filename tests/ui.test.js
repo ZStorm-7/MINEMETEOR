@@ -6,7 +6,7 @@ let chromium, devices;
 try { ({ chromium, devices } = require("playwright")); } catch { console.error("Install Playwright first:  npm i -D playwright && npx playwright install chromium"); process.exit(2); }
 
 const PORT = 3600 + Math.floor(Math.random() * 300), BASE = `http://localhost:${PORT}`, OUT = process.argv[2] || "";
-const SAMPLE = "**Anvil recipe** 🛠️\n\n- Top row: 3 **Blocks of Iron**\n- Middle: `Iron Ingot` in the center\n\n## Total\n3 blocks + 4 ingots.\n\n```\n[ B ][ B ][ B ]\n```\n<img src=x onerror=window.__xss=1> and *italic*";
+const SAMPLE = "**Anvil recipe** 🛠️\n\n- Top row: 3 **Blocks of Iron**\n- Middle: `Iron Ingot` in the center\n\n## Total\n3 blocks + 4 ingots.\n\n| Item | Count |\n|---|---|\n| Block of Iron | 3 |\n| Iron Ingot | 4 |\n\n```\n[ B ][ B ][ B ]\n```\n<img src=x onerror=window.__xss=1> and *italic*";
 const SIZES = [["iPhone 13 (390x664)", devices["iPhone 13"]], ["Android (360x640)", { viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }], ["iPad (768x1024)", { viewport: { width: 768, height: 1024 }, hasTouch: true }], ["desktop (1280x800)", { viewport: { width: 1280, height: 800 } }]];
 let fails = 0;
 const check = (name, ok, extra = "") => { if (!ok) fails++; console.log(`   ${ok ? "PASS" : "FAIL"}  ${name}${extra ? "  (" + extra + ")" : ""}`); };
@@ -52,7 +52,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       await p.click(".chips button >> nth=0"); await sleep(300);
       check("typing indicator while waiting; chips disappear", (await p.locator(".typing .pick-swing").count()) === 1 && (await p.locator(".chips").count()) === 0);
       await p.waitForSelector(".msg.bot .copy-btn", { timeout: 15000 });
-      const r = await p.evaluate(() => { const e = [...document.querySelectorAll(".msg.bot")].pop(); const q = (s) => e.querySelectorAll(s).length; return { strong: q("strong"), li: q("li"), code: q("code"), pre: q("pre"), h4: q("h4"), em: q("em"), img: q("img"), xss: !!window.__xss, typing: !!e.querySelector(".typing") }; });
+      const r = await p.evaluate(() => { const e = [...document.querySelectorAll(".msg.bot")].pop(); const q = (s) => e.querySelectorAll(s).length; return { strong: q("strong"), li: q("li"), code: q("code"), pre: q("pre"), h4: q("h4"), em: q("em"), th: q("th"), td: q("td"), rawbar: /\|---/.test(e.textContent), img: q("img"), xss: !!window.__xss, typing: !!e.querySelector(".typing") }; });
+      check("table renders as a real table, no raw | --- text", r.th === 2 && r.td === 4 && !r.rawbar, JSON.stringify(r));
       check("answer formatted (bold, list, code, heading, italic)", r.strong >= 2 && r.li === 2 && r.code >= 2 && r.pre === 1 && r.h4 === 1 && r.em === 1, JSON.stringify(r));
       check("HTML inside an answer is NOT rendered", r.img === 0 && !r.xss && !r.typing);
       await ctx.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
@@ -84,6 +85,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       check("menu has the PvP category", (await p.evaluate(() => { document.getElementById("menuBtn").click(); return [...document.querySelectorAll("#tabs button")].map((t) => t.textContent).join("|"); })).includes("PvP"));
       await p.evaluate(() => document.body.classList.add("day")); await sleep(3300);
       if (OUT) { await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await sleep(300); await p.screenshot({ path: `${OUT}/ui-${label.split(" ")[0]}-2-ground.png` }); }
+      // clicking a hotbar item while an answer is loading is not ignored: a "Still answering" note shows and the question is sent next
+      await p.fill("#input", "how do I craft a spear"); await p.press("#input", "Enter"); await sleep(120);
+      await p.evaluate(() => document.querySelectorAll("#hotbar .slot")[2].click()); await sleep(200);
+      check("clicking during an answer shows 'Still answering' (not ignored)", /Still answering/.test(await p.evaluate(() => document.getElementById("toasts").textContent)));
+      await sleep(4000);
       check("no JavaScript errors", errors.length === 0, errors.join(" | ").slice(0, 120));
       await ctx.close();
     }
