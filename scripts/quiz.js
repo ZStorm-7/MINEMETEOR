@@ -5,7 +5,7 @@ try { require("fs").readFileSync(".env", "utf8").split("\n").forEach((l) => { co
 const agent = require("../lib/agent");
 
 const QUIZ = [
-  { q: "how do i craft an anvil", ok: [/block of iron|iron block/i, /iron ingot/i], why: "recipe from the wiki" },
+  { q: "how do i craft an anvil", ok: [/blocks? of iron|iron blocks?/i, /iron ingot/i], why: "recipe from the wiki" },
   { q: "how do I make a netherite ingot", ok: [/4/, /scrap/i, /gold/i], why: "shapeless recipe" },
   { q: "how do i craft a golden apple", ok: [/8|eight/i, /gold/i, /apple/i], why: "recipe from the wiki" },
   { q: "what is the latest minecraft release version", ok: [/\b2\d\.\d/, /^(?![\s\S]*\b1\.2\d\.\d)/], why: "live Mojang version data (no '1.' prefix)" },
