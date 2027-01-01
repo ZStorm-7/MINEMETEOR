@@ -1,0 +1,6 @@
+Item, HUD and block icons in /items come from the resource pack "Crystal PvP LT3 Essentials v26"
+(downloaded from Texture-Packs.com), supplied and approved for this site by its owner.
+The pack has no published licence and is built on Minecraft textures, so if its creator or Mojang
+object, remove them: run `python3 tools/make_items.py` to go back to the original drawings.
+The mace and totem icons are original drawings (the pack has no 2D texture for them).
+Re-import with: python3 tools/import_pack.py <unzipped pack folder>

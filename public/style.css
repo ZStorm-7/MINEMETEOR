@@ -247,9 +247,9 @@ html,body{overflow-x:hidden;max-width:100%}
 .msg.rich code,.msg.rich pre code{font-family:var(--body);font-size:inherit}
 
 /* ===== v3: Minecraft HUD (hearts, hunger, XP, hotbar of quick questions), tooltips, advancement toasts, planted mace + trident ===== */
-.hud{align-self:center;width:min(100%,760px);display:flex;flex-direction:column;gap:6px;--hs:clamp(11px,calc((100vw - 96px)/20),26px)}
+.hud{align-self:center;width:min(100%,760px);display:flex;flex-direction:column;gap:6px;--hs:clamp(11px,calc((100vw - 96px)/20),32px)}
 .hud-bars{display:flex;justify-content:space-between;padding:0 1px}
-.hearts,.food{display:flex;gap:2px}
+.hearts,.food{display:flex;gap:0}
 .food{flex-direction:row-reverse}
 .hearts i,.food i{display:block;width:var(--hs);height:var(--hs);background:center/100% 100% no-repeat;image-rendering:pixelated}
 .hearts i{background-image:url(items/heart.svg)}
