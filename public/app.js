@@ -241,10 +241,12 @@
   }
 
   // ---------- talking to the chat API (streamed newline-delimited JSON) ----------
-  let pendingQ = null;
+  const waiting = [];
   async function ask(message, retryEl) {
-    if (btn.disabled) {          // one question at a time: remember this one and send it the moment the current answer is done
-      pendingQ = message; toast("Still answering", "I'll ask that next: " + message.slice(0, 40), "book"); return;
+    if (btn.disabled) {          // one answer at a time: extra questions wait in line (max 3) and are sent in order
+      if (waiting.includes(message)) { toast("Already waiting", "That question is already in line.", "book"); return; }
+      if (waiting.length >= 3) { toast("Line is full", "3 questions are already waiting. Try again when one finishes.", "book"); return; }
+      waiting.push(message); toast("Still answering", `Queued: "${message.slice(0, 32)}" (${waiting.length} waiting)`, "book"); return;
     }
     const c = chat; // keep writing to this chat even if the reader switches away mid-answer
     const sent = Date.now();
@@ -314,7 +316,7 @@
     } finally {
       btn.disabled = false; hudBusy(false);
       save(); follow();
-      if (pendingQ) { const q = pendingQ; pendingQ = null; setTimeout(() => ask(q), 250); }
+      if (waiting.length) { const q = waiting.shift(); setTimeout(() => ask(q), 250); }
     }
   }
 

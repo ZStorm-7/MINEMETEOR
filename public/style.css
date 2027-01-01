@@ -22,10 +22,10 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var
 @keyframes sunbob{50%{transform:translateY(6px)}}
 .cloud{position:absolute;left:-200px;width:64px;height:24px;background:#fff;opacity:0;transition:opacity 4s ease;animation:drift linear infinite;
   box-shadow:64px 0 #fff,128px 0 #fff,32px -24px #fff,96px -24px #fff,160px 8px #fff,-32px 8px #fff,32px 24px #dbe9ff,96px 24px #dbe9ff}
-.c1{top:18%;animation-duration:80s}
-.c2{top:36%;animation-duration:110s;animation-delay:-45s;transform:scale(.7)}
-.c3{top:52%;animation-duration:140s;animation-delay:-90s;transform:scale(.5)}
-.c4{top:10%;animation-duration:100s;animation-delay:-70s;transform:scale(.6)}
+.c1{top:3%;animation-duration:80s}
+.c2{top:42%;animation-duration:110s;animation-delay:-45s;transform:scale(.7)}
+.c3{top:56%;animation-duration:140s;animation-delay:-90s;transform:scale(.5)}
+.c4{top:31%;animation-duration:100s;animation-delay:-70s;transform:scale(.6)}
 @keyframes drift{to{left:110%}}
 body.day .sun{opacity:1}
 body.day .cloud{opacity:.95}
@@ -370,5 +370,5 @@ html,body{overflow-x:hidden;max-width:100%}
 /* daytime readability: darker tagline, stronger title outline, clouds stay away from the title */
 body.day .hero p{color:#0b2a5b;text-shadow:2px 2px 0 #ffffffb0}
 body.day .hero h1{text-shadow:0 0 0 #000,3px 3px 0 #000,-2px -2px 0 #0008}
-body.day .cloud{opacity:.8;z-index:0}
+body.day .cloud{opacity:.7;z-index:0}
 .hero{position:relative;z-index:3}
