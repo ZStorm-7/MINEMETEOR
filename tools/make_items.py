@@ -559,6 +559,49 @@ def grass_block():
     im.outline(); return im
 
 
+# ---------------------------------------------------------------- v4 mace: flared dark-metal head with light rims, on a notched breeze rod
+HEAD = {"hi": "#cfd3e0", "lit": "#9aa0b4", "body": "#6b7187", "dark": "#474c5f", "deep": "#2a2d3b", "rim": "#dfe3ee", "rimd": "#8e94a8"}
+
+
+def mace_head(im, x, y, w, h):
+    """rounded head with a top cap, a lit left side, a shaded right side, a sunken swirl and a bright rim at the bottom"""
+    for j in range(h):
+        for i in range(w):
+            corner = (i in (0, w - 1)) and (j in (0, h - 1))
+            if corner: continue
+            t = i / (w - 1)
+            c = HEAD["lit"] if t < 0.25 else HEAD["body"] if t < 0.65 else HEAD["dark"]
+            im.put(x + i, y + j, c)
+    for i in range(1, w - 1): im.put(x + i, y, HEAD["hi"])                        # top cap
+    for j in range(1, h - 1): im.put(x, y + j, HEAD["hi"])                        # lit edge
+    for i in range(0, w): im.put(x + i, y + h - 1, HEAD["rimd"]); im.put(x + i, y + h - 2, HEAD["rim"])   # flared bottom rim
+    im.put(x, y + h - 1, None) if False else None
+    cx, cy = x + w // 2, y + h // 2 - 1                                              # sunken swirl on the face
+    for dx, dy in [(-1, -1), (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 0)]:
+        im.put(cx + dx, cy + dy, HEAD["deep"])
+    im.put(cx, cy, HEAD["lit"])
+    for j in range(2, h - 2): im.put(x + w - 1, y + j, HEAD["deep"])                # shadow side
+
+
+def mace():
+    im = Img()
+    band(im, 7, 8, 1, 14, ROD3[:2])                                  # breeze rod
+    for x, y in [(6, 9), (4, 11), (2, 13)]: im.put(x, y, ROD3[2]); im.put(x + 1, y, ROD3[2])   # rod notches
+    mace_head(im, 6, 0, 9, 8)
+    for x in range(6, 9): im.put(x, 8, HEAD["rimd"])                   # collar where the rod meets the head
+    im.outline(); return im
+
+
+def mace_planted():
+    im = Img(16, 32)
+    for y in range(15, 32):
+        im.put(6, y, ROD3[0]); im.put(7, y, ROD3[1]); im.put(8, y, ROD3[1]); im.put(9, y, ROD3[2])
+        if y % 4 == 1: im.put(7, y, ROD3[2]); im.put(8, y, ROD3[2])
+    for x in range(5, 11): im.put(x, 14, HEAD["rimd"])
+    mace_head(im, 2, 2, 12, 12)
+    im.outline(); return im
+
+
 FILES = {"sword": sword, "mace": mace, "spear": spear, "trident": trident, "wind-charge": wind_charge, "elytra": elytra, "totem": totem,
          "ender-pearl": ender_pearl, "golden-apple": golden_apple, "mace-planted": mace_planted, "trident-planted": trident_planted,
          "diamond": diamond, "book": book, "chest": chest, "grass-block": grass_block, "nether-star": nether_star, "pickaxe-icon": pickaxe_icon, "oak-tree": oak_tree, "poppy": poppy, "dandelion": dandelion,
