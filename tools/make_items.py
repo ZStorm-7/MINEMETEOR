@@ -334,9 +334,59 @@ def dandelion():
     for x, y in [(1, 1), (2, 0), (3, 1), (1, 2), (2, 2), (3, 2), (2, 3), (2, 1)]: im.put(x, y, "#ffd21a")
     im.put(2, 1, "#e0a200"); return im
 
+def diamond():
+    im = Img(16, 16)
+    for r, (x0, x1) in enumerate([(5, 10), (3, 12), (2, 13), (3, 12), (4, 11), (5, 10), (6, 9), (7, 8)]):
+        for x in range(x0, x1 + 1): im.put(x, r + 3, "#4aedd9" if x < 8 else "#2bc2c9")
+    for x in range(3, 13): im.put(x, 5, "#b7fff5")
+    im.put(5, 4, "#b7fff5"); im.put(6, 4, "#b7fff5"); im.put(4, 6, "#dffffb"); im.put(5, 6, "#dffffb")
+    for x in range(9, 13): im.put(x, 7, "#1f8f9a")
+    im.outline(); return im
+
+
+def book():
+    im = Img(16, 16)
+    rect(im, 3, 2, 10, 12, "#7b4a2b"); rect(im, 4, 3, 8, 10, "#a8713e"); rect(im, 3, 2, 2, 12, "#5a341d")
+    rect(im, 6, 5, 5, 1, "#e9d8a6"); rect(im, 6, 7, 5, 1, "#e9d8a6"); rect(im, 6, 9, 3, 1, "#e9d8a6")
+    im.outline(); return im
+
+
+def chest():
+    im = Img(16, 16)
+    rect(im, 1, 4, 14, 10, "#a8713e"); rect(im, 1, 4, 14, 4, "#bd8447"); rect(im, 1, 8, 14, 1, "#5a341d")
+    rect(im, 1, 13, 14, 1, "#7b4a2b"); rect(im, 7, 7, 2, 3, "#c9c9c9"); rect(im, 7, 9, 2, 1, "#6e6e6e")
+    speckle(im, 1, 4, 14, 10, ["#8f5e33", "#b37a40"], 3)
+    im.outline(); return im
+
+
+def grass_block():
+    im = Img(16, 16)
+    rect(im, 2, 4, 12, 10, "#7a5230"); speckle(im, 2, 6, 12, 8, ["#6a4526", "#8a5d38"], 5)
+    rect(im, 2, 4, 12, 3, "#5aa33f"); speckle(im, 2, 4, 12, 3, ["#4a8f33", "#6ab84a"], 9)
+    for x in (3, 6, 9, 12): im.put(x, 7, "#5aa33f")
+    im.outline(); return im
+
+
+def nether_star():
+    im = Img(16, 16)
+    pts = [(7, 1), (8, 1), (7, 2), (8, 2), (7, 3), (8, 3), (6, 4), (9, 4), (1, 7), (2, 7), (3, 7), (4, 7), (5, 7), (10, 7), (11, 7), (12, 7), (13, 7), (14, 7),
+           (1, 8), (2, 8), (3, 8), (4, 8), (5, 8), (10, 8), (11, 8), (12, 8), (13, 8), (14, 8), (4, 5), (5, 5), (10, 5), (11, 5), (6, 5), (7, 5), (8, 5), (9, 5),
+           (5, 6), (6, 6), (7, 6), (8, 6), (9, 6), (10, 6), (6, 7), (7, 7), (8, 7), (9, 7), (6, 8), (7, 8), (8, 8), (9, 8), (5, 9), (6, 9), (7, 9), (8, 9), (9, 9), (10, 9),
+           (4, 10), (5, 10), (6, 10), (9, 10), (10, 10), (11, 10), (5, 11), (10, 11), (4, 12), (11, 12)]
+    for x, y in pts: im.put(x, y, "#f4f0c8")
+    for x, y in [(7, 6), (8, 6), (7, 7), (8, 7)]: im.put(x, y, "#ffffff")
+    im.outline(); return im
+
+
+def pickaxe_icon():
+    im = Img(16, 16)
+    im.line(3, 13, 11, 5, "#7b4a2b"); im.line(4, 13, 12, 5, "#a8713e")
+    for x, y in [(4, 3), (5, 2), (6, 2), (7, 2), (8, 2), (9, 3), (10, 4), (11, 5), (12, 6), (12, 7), (13, 8), (3, 4), (2, 5), (11, 4)]: im.put(x, y, "#5decf5")
+    im.outline(); return im
+
 FILES = {"sword": sword, "mace": mace, "spear": spear, "trident": trident, "wind-charge": wind_charge, "elytra": elytra, "totem": totem,
          "ender-pearl": ender_pearl, "golden-apple": golden_apple, "mace-planted": mace_planted, "trident-planted": trident_planted,
-         "pig": pig, "cow": cow, "sheep": sheep, "creeper": creeper, "zombie": zombie, "oak-tree": oak_tree, "poppy": poppy, "dandelion": dandelion,
+         "diamond": diamond, "book": book, "chest": chest, "grass-block": grass_block, "nether-star": nether_star, "pickaxe-icon": pickaxe_icon, "pig": pig, "cow": cow, "sheep": sheep, "creeper": creeper, "zombie": zombie, "oak-tree": oak_tree, "poppy": poppy, "dandelion": dandelion,
          "heart": lambda: heart(True), "heart-empty": lambda: heart(False), "food": lambda: food(True), "food-empty": lambda: food(False)}
 
 if __name__ == "__main__":

@@ -28,6 +28,9 @@ Priority if several are set: Claude > `GROQ_API_KEY` / `LLM_BASE_URL` > Gemini >
 Free models are also forced to check the wiki before answering (`LLM_FORCE_LOOKUP=off` disables this); if one skips it, the server does the search for it.
 `LOG_TOOLS=1` prints each lookup the model makes, so you can see whether it really checks the wiki.
 
+## Art and copyright
+All pixel art (items, mobs, trees, icons) is drawn from scratch by `tools/make_items.py` in a Minecraft-like style; no Mojang textures or emoji are used for the game look.
+
 ## Keeping it up to date
 - Versions are **live**: the `minecraft_versions` tool reads Mojang's official version list (latest release, newest snapshot/pre-release/release candidate, dates) and the Minecraft Wiki's summary of any version, e.g. "what was in 26.4 snapshot 5?". The footer of the site shows the current version from `/api/version`.
 - `knowledge/versions.md`, `deep-freeze-26-4.md`, `projectiles.md`, `pvp-tech.md`, `speedrun.md` and `minecraft-general.md` were written from the official minecraft.net notes, Mojang's version list, Wikipedia, the Minecraft Wiki and YouTube guides (community techniques are labelled as such). When a new drop arrives, add a `knowledge/<name>.md` file; the AI does the rest.

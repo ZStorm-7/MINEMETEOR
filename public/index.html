@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="sky" aria-hidden="true"><i class="m m1"></i><i class="m m2"></i><i class="m m3"></i><i class="moon"></i><i class="sun"></i><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i></div>
+<div class="sky" aria-hidden="true"><i class="moon"></i><i class="sun"></i><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i></div>
 
 <header class="hero">
   <img class="logo" src="logo.svg" alt="" width="80" height="80">
   <div class="titlewrap"><h1>Find<span>Craft</span></h1><span class="splash" id="splash" aria-hidden="true"></span></div>
-  <p>🔍 Ask anything about Minecraft<span class="more"> ⛏️ recipes · 🏝️ SMPs · 📦 mods &amp; packs ✨</span></p>
+  <p><img class="pxi" src="items/diamond.svg" alt=""> Ask anything about Minecraft<span class="more"> <img class="pxi" src="items/pickaxe-icon.svg" alt=""> recipes · <img class="pxi" src="items/grass-block.svg" alt=""> SMPs · <img class="pxi" src="items/chest.svg" alt=""> mods &amp; packs <img class="pxi" src="items/nether-star.svg" alt=""></span></p>
 </header>
 <main class="chat">
   <div id="log" class="log" role="log" aria-live="polite"></div>
@@ -28,9 +28,9 @@
   <div class="menu" id="history" hidden aria-label="Chat history"></div>
   <form id="form" class="composer">
     <button type="button" id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menu">☰ Menu</button>
-    <button type="button" id="histBtn" class="menu-btn" aria-expanded="false" aria-controls="history">📜 History</button>
+    <button type="button" id="histBtn" class="menu-btn" aria-expanded="false" aria-controls="history"><img class="pxi" src="items/book.svg" alt=""> History</button>
     <input id="input" autocomplete="off" placeholder="Ask FindCraft anything…" aria-label="Message" required>
-    <button type="submit" class="send">Send ⛏️</button>
+    <button type="submit" class="send">Send <img class="pxi" src="items/pickaxe-icon.svg" alt=""></button>
   </form>
   <div class="hud" id="hud">
     <div class="hud-bars"><div class="hearts" id="hearts" role="img" aria-label="Health"></div><div class="food" id="food" aria-hidden="true"></div></div>
@@ -42,7 +42,7 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <div class="clock" id="clock" aria-label="Current time"><span id="clockIcon">🌙</span><time id="clockTime"></time></div>
-<div class="ground"><img class="ground-sword" id="groundSword" src="ground-sword.svg" alt="A diamond sword stuck in the ground" width="64" height="128"><img class="ground-mace" id="groundMace" src="items/mace-planted.svg" alt="A mace stuck in the ground" width="64" height="128"><img class="ground-trident" id="groundTrident" src="items/trident-planted.svg" alt="A trident stuck in the ground" width="64" height="128"><div class="scenery" aria-hidden="true"><img class="tree t1" src="items/oak-tree.svg" alt=""><img class="tree t2" src="items/oak-tree.svg" alt=""><img class="tree t3" src="items/oak-tree.svg" alt=""><img class="flower" style="left:31%" src="items/poppy.svg" alt=""><img class="flower" style="left:35%" src="items/dandelion.svg" alt=""><img class="flower" style="left:55%" src="items/poppy.svg" alt=""><img class="flower" style="left:69%" src="items/dandelion.svg" alt=""></div>
+<div class="ground"><img class="ground-sword" id="groundSword" src="ground-sword.svg" alt="A diamond sword stuck in the ground" width="64" height="128"><img class="ground-zombie" id="groundZombie" src="items/zombie.svg" alt="A zombie standing next to the sword" width="56" height="84"><img class="ground-mace" id="groundMace" src="items/mace-planted.svg" alt="A mace stuck in the ground" width="64" height="128"><img class="ground-trident" id="groundTrident" src="items/trident-planted.svg" alt="A trident stuck in the ground" width="64" height="128"><div class="scenery" aria-hidden="true"><img class="tree t1" src="items/oak-tree.svg" alt=""><img class="tree t2" src="items/oak-tree.svg" alt=""><img class="tree t3" src="items/oak-tree.svg" alt=""><img class="flower" style="left:31%" src="items/poppy.svg" alt=""><img class="flower" style="left:35%" src="items/dandelion.svg" alt=""><img class="flower" style="left:55%" src="items/poppy.svg" alt=""><img class="flower" style="left:69%" src="items/dandelion.svg" alt=""></div>
 <div class="mob pig" data-kind="pig" role="img" aria-label="A pig" style="left:14%;--r:22vw;--d:52s"><i><img src="items/pig.svg" alt=""></i></div>
 <div class="mob sheep" data-kind="sheep" role="img" aria-label="A sheep" style="left:44%;--r:16vw;--d:64s;animation-delay:-20s"><i><img src="items/sheep.svg" alt=""></i></div>
 <div class="mob cow" data-kind="cow" role="img" aria-label="A cow" style="left:60%;--r:14vw;--d:58s;animation-delay:-35s"><i><img src="items/cow.svg" alt=""></i></div>

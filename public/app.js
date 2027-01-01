@@ -91,7 +91,18 @@
     ]
   };
   const btn = form.querySelector("button.send");
-  const GREETING = "Hey miner! I'm FindCraft ⛏️ Ask anything, or use your hotbar!";
+  // Minecraft-style pixel icons instead of emoji (our own original art in /items)
+  const PIX = { "⚔": "sword", "🔨": "mace", "❤": "heart", "💎": "diamond", "🆕": "nether-star", "🖥": "chest", "🏝": "grass-block", "📦": "chest", "⛏": "pickaxe-icon", "📜": "book", "🔍": "diamond", "✨": "nether-star" };
+  const PIXRE = new RegExp("(" + Object.keys(PIX).join("|") + ")[\\uFE0F]?", "g");
+  function pix(el, text) {                       // puts text in el, swapping known emoji for pixel-art <img>
+    el.textContent = "";
+    String(text).split(PIXRE).forEach((part, i) => {
+      if (i % 2 === 1) { const im = document.createElement("img"); im.src = "items/" + PIX[part] + ".svg"; im.alt = ""; im.className = "pxi"; el.appendChild(im); }
+      else if (part) el.appendChild(document.createTextNode(part));
+    });
+    return el;
+  }
+  const GREETING = "Hey miner! I'm FindCraft. Ask anything, or use your hotbar!";
   const CHIPS = [["⚔ Spear Mace PvP", "How do I play spear mace PvP?"], ["🔨 Mace PvP basics", "How do I use a mace in PvP?"], ["❤ How Lifesteal works", "How does Lifesteal SMP work?"],
     ["💎 Find diamonds", "Where is the best place to find diamonds?"], ["🆕 Latest version", "What is the latest Minecraft version?"], ["🖥 Is Hypixel online?", "Is mc.hypixel.net online?"]];
 
@@ -183,7 +194,7 @@
   function startTyping(bot) {
     bot.classList.add("typing-wrap");
     const w = document.createElement("div"); w.className = "typing";
-    const pick = document.createElement("span"); pick.className = "pick-swing"; pick.textContent = "⛏️";
+    const pick = document.createElement("span"); pick.className = "pick-swing"; pix(pick, "⛏");
     const label = document.createElement("span"); label.textContent = STATUS[0];
     const dots = document.createElement("span"); dots.className = "dots"; dots.innerHTML = "<span>.</span><span>.</span><span>.</span>";   // static markup, no user text
     const text = document.createElement("span"); text.append(label, dots);   // dots stay glued to the end of the text
@@ -194,7 +205,7 @@
   function showChips() {
     const w = document.createElement("div"); w.className = "chips";
     CHIPS.forEach(([label, q]) => {
-      const b = document.createElement("button"); b.type = "button"; b.textContent = label;
+      const b = document.createElement("button"); b.type = "button"; pix(b, label);
       b.addEventListener("click", () => { closePanels(); ask(q); });
       w.appendChild(b);
     });
@@ -327,7 +338,7 @@
   }
   Object.keys(MENU).forEach((name, i) => {
     const t = document.createElement("button");
-    t.type = "button"; t.textContent = name; t.dataset.cat = name; t.setAttribute("role", "tab");
+    t.type = "button"; pix(t, name); t.dataset.cat = name; t.setAttribute("role", "tab");
     t.addEventListener("click", () => showCategory(name));
     tabs.appendChild(t);
     if (i === 0) showCategory(name);
@@ -358,7 +369,7 @@
       hist.appendChild(row);
     });
     if (hist.children.length === 1) {
-      const p = document.createElement("p"); p.className = "hist-empty"; p.textContent = "No saved chats yet — ask something! ⛏️";
+      const p = document.createElement("p"); p.className = "hist-empty"; p.textContent = "No saved chats yet — ask something!";
       hist.appendChild(p);
     }
   }
@@ -458,41 +469,15 @@
     if (parts.length || gh.length) requestAnimationFrame(stepFx); else running = false;
   }
 
-  // a textured meteor crashes in, then explodes where it lands
-  function strike(big) {
-    if (document.body.classList.contains("day")) return;       // no falling meteors in the daytime
-    const surf = surfaceY();
-    if (surf < 120 || surf > window.innerHeight - 20) return;  // grass line not in view -> nothing falls (never underground)
-    const x = rnd(window.innerWidth * 0.08, window.innerWidth * 0.92);
-    const y = surf - 6;
-    const size = big ? 140 : 72, D = y + size + 40;
-    // the meteor lives inside a box that ends at the grass line, so it can never be drawn below the surface
-    const box = document.createElement("div");
-    box.style.cssText = `position:fixed;left:0;top:0;width:100%;height:${Math.round(surf + 4)}px;overflow:hidden;pointer-events:none;z-index:6`;
-    const img = document.createElement("img");
-    img.src = "meteor.svg"; img.alt = ""; img.className = "strike"; img.style.width = img.style.height = size + "px";
-    img.style.position = "absolute";
-    img.style.left = x - 0.29 * size + "px"; img.style.top = y - 0.71 * size + "px"; // meteor head sits at ~29%,71% of the sprite
-    box.appendChild(img); document.body.appendChild(box);
-    const anim = img.animate(
-      [{ transform: `translate(${D}px, ${-D}px)` }, { transform: "translate(0,0)" }],
-      { duration: big ? 1100 : 750, easing: "ease-in" }
-    );
-    anim.onfinish = () => { box.remove(); boom(x, y, big); };
-  }
-  window.__mm = { strike, boom };   // handy for manual testing in the console
-  if (!reduceMotion) {
-    const later = (fn, lo, hi) => setTimeout(() => { if (!document.hidden && !document.body.classList.contains("day")) fn(); later(fn, lo, hi); }, rnd(lo, hi));
-    later(() => strike(false), 6000, 11000);
-    later(() => strike(true), 35000, 55000);
-  }
+  const gz = document.getElementById("groundZombie");
+  if (gz) gz.addEventListener("click", () => { gz.classList.remove("hit"); void gz.offsetWidth; gz.classList.add("hit"); });
+  window.__mm = { boom };   // handy for manual testing in the console
 
-  // ---------- custom animated cursors (pickaxe / sword / torch / meteor / arrow) ----------
+  // ---------- custom animated cursors (pickaxe / sword / torch / arrow) ----------
   const CURSORS = {
     pickaxe: { src: "pickaxe.svg", icon: "⛏️", hx: 39, hy: 24, size: 48, spark: ["#e8ffff", "#5decf5", "#4adbe6"] },
     sword:   { src: "sword.svg",   icon: "⚔️", hx: 45, hy: 5,  size: 48, spark: ["#e8ffff", "#5decf5", "#b5b5b5"] },
     torch:   { src: "torch.svg",   icon: "🔥", hx: 24, hy: 8,  size: 48, spark: ["#fff3b0", "#ffd23f", "#ff9a2b"] },
-    meteor:  { src: "meteor.svg",  icon: "☄️", hx: 14, hy: 34, size: 48, spark: ["#fff3b0", "#ff9a2b", "#e8501a"] },
     arrow:   { src: "arrow.svg",   icon: "🖱️", hx: 3,  hy: 3,  size: 48, spark: ["#ffffff", "#c6c6c6", "#8b8b8b"] },
   };
   const ORDER = Object.keys(CURSORS);
