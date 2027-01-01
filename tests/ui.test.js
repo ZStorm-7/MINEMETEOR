@@ -6,6 +6,7 @@ let chromium, devices;
 try { ({ chromium, devices } = require("playwright")); } catch { console.error("Install Playwright first:  npm i -D playwright && npx playwright install chromium"); process.exit(2); }
 
 const PORT = 3600 + Math.floor(Math.random() * 300), BASE = `http://localhost:${PORT}`, OUT = process.argv[2] || "";
+let sentEdition;
 const SAMPLE = "**Anvil recipe** 🛠️\n\n- Top row: 3 **Blocks of Iron**\n- Middle: `Iron Ingot` in the center\n\n## Total\n3 blocks + 4 ingots.\n\n| Item | Count |\n|---|---|\n| Block of Iron | 3 |\n| Iron Ingot | 4 |\n\n```\n[ B ][ B ][ B ]\n```\n<img src=x onerror=window.__xss=1> and *italic*";
 const SIZES = [["iPhone 13 (390x664)", devices["iPhone 13"]], ["Android (360x640)", { viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }], ["iPad (768x1024)", { viewport: { width: 768, height: 1024 }, hasTouch: true }], ["desktop (1280x800)", { viewport: { width: 1280, height: 800 } }]];
 let fails = 0;
@@ -25,6 +26,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       await p.route("**/api/version", (r) => r.fulfill({ status: 200, contentType: "application/json", body: '{"release":"26.4.1","releasedAt":"2026-12-17","newest":{"id":"26.4.1","type":"release","date":"2026-12-17"}}' }));
       await p.route("**/api/chat", async (r) => {
         asked.push(JSON.parse(r.request().postData()).message);
+        try { sentEdition = JSON.parse(r.request().postData() || "{}").edition; } catch {}
         if (mode === "fail") return r.fulfill({ status: 500, contentType: "application/json", body: '{"error":"x"}' });
         await sleep(900);
         r.fulfill({ status: 200, contentType: "application/x-ndjson", body: '{"type":"begin"}\n' + SAMPLE.match(/[\s\S]{1,40}/g).map((c) => JSON.stringify({ type: "item", content: c })).join("\n") + '\n{"type":"end"}\n' });
@@ -95,6 +97,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       await p.goto(BASE + "/?rain=1", { waitUntil: "networkidle" }); await sleep(600);
       check("rain overlay appears when it rains", await p.evaluate(() => document.body.classList.contains("rain") && getComputedStyle(document.querySelector(".rainfx")).opacity !== "0"));
       await p.waitForFunction(() => document.getElementById("groundTrident").classList.contains("zap"), null, { timeout: 15000 }).then(() => check("lightning strikes the trident while it rains", true)).catch(() => check("lightning strikes the trident while it rains", false));
+      // edition pill + history note + accessibility
+      check("Java/Bedrock pill toggles and is remembered", await p.evaluate(() => { const b = document.querySelector('#edition button[data-ed="bedrock"]'); b.click(); return b.getAttribute("aria-pressed") === "true" && document.querySelector('#edition button[data-ed="java"]').getAttribute("aria-pressed") === "false" && JSON.parse(localStorage.getItem("fc-edition")) === "bedrock"; }));
+      await p.fill("#input", "how do I craft a crafter"); await p.press("#input", "Enter"); await sleep(400);
+      check("the chosen edition is sent with the question", /bedrock/i.test(sentEdition || ""), String(sentEdition));
+      check("no stray 0: the XP level number is hidden at level 0 (and labelled when shown)", await p.evaluate(() => { const e = document.getElementById("xpLevel"); return e.hidden === (+e.textContent === 0) && !!e.title; }));
+      check("every image has an alt attribute; decorative ones are aria-hidden", await p.evaluate(() => [...document.images].every((i) => i.hasAttribute("alt") && (i.alt !== "" || i.getAttribute("aria-hidden") === "true" || i.closest("[aria-hidden=true]")))));
+      check("logo has a descriptive alt", await p.evaluate(() => /FindCraft/.test(document.querySelector(".logo").alt)));
+      check("menu and clock icons are pixel images, not emoji", await p.evaluate(() => !!document.querySelector("#menuBtn img") && !/☰/.test(document.getElementById("menuBtn").textContent) && document.getElementById("clockIcon").tagName === "IMG"));
+      await p.evaluate(() => document.getElementById("histBtn").click()); await sleep(200);
+      check("History explains chats are saved locally", /saved only in this browser/i.test(await p.evaluate(() => document.getElementById("history").textContent)));
       check("no JavaScript errors", errors.length === 0, errors.join(" | ").slice(0, 120));
       await ctx.close();
     }

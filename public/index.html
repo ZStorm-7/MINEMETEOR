@@ -20,9 +20,9 @@
 <div class="sky" aria-hidden="true"><i class="moon"></i><i class="sun"></i><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i></div>
 
 <header class="hero">
-  <img class="logo" src="logo.svg" alt="" width="80" height="80">
-  <div class="titlewrap"><h1>Find<span>Craft</span></h1></div>
-  <p><img class="pxi" src="items/diamond.svg" alt=""> Ask anything about Minecraft<span class="more"> <img class="pxi" src="items/pickaxe-icon.svg" alt=""> recipes · <img class="pxi" src="items/grass-block.svg" alt=""> SMPs · <img class="pxi" src="items/chest.svg" alt=""> mods &amp; packs <img class="pxi" src="items/nether-star.svg" alt=""></span></p>
+  <img class="logo" src="logo.svg" alt="FindCraft logo: a magnifying glass over a grass block" width="80" height="80">
+  <div class="titlewrap"><h1 aria-label="FindCraft">Find<span>Craft</span></h1></div>
+  <p><img class="pxi" src="items/diamond.svg" alt="" aria-hidden="true"> Ask anything about Minecraft<span class="more"> <img class="pxi" src="items/pickaxe-icon.svg" alt="" aria-hidden="true"> recipes · <img class="pxi" src="items/grass-block.svg" alt="" aria-hidden="true"> SMPs · <img class="pxi" src="items/chest.svg" alt="" aria-hidden="true"> mods &amp; packs <img class="pxi" src="items/nether-star.svg" alt="" aria-hidden="true"></span></p>
 </header>
 <main class="chat">
   <div id="log" class="log" role="log" aria-live="polite"></div>
@@ -32,14 +32,20 @@
   </div>
   <div class="menu" id="history" hidden aria-label="Chat history"></div>
   <form id="form" class="composer">
-    <button type="button" id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menu">☰ Menu</button>
-    <button type="button" id="histBtn" class="menu-btn" aria-expanded="false" aria-controls="history"><img class="pxi" src="items/book.svg" alt=""> History</button>
+    <button type="button" id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menu"><img class="pxi" src="items/menu-icon.svg" alt="" aria-hidden="true"> Menu</button>
+    <button type="button" id="histBtn" class="menu-btn" aria-expanded="false" aria-controls="history"><img class="pxi" src="items/book.svg" alt="" aria-hidden="true"> History</button>
     <input id="input" autocomplete="off" placeholder="Ask FindCraft anything…" aria-label="Message" required>
-    <button type="submit" class="send">Send <img class="pxi" src="items/pickaxe-icon.svg" alt=""></button>
+    <button type="submit" class="send">Send <img class="pxi" src="items/ender-pearl.svg" alt="" aria-hidden="true"></button>
   </form>
   <div class="hud" id="hud">
-    <div class="hud-bars"><div class="hearts" id="hearts" role="img" aria-label="Health"></div><div class="food" id="food" aria-hidden="true"></div></div>
-    <div class="xp" id="xp" role="progressbar" aria-label="Experience level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="xp-fill" id="xpFill"></span><span class="xp-level" id="xpLevel">0</span></div>
+    <div class="hud-bars"><div class="hearts" id="hearts" role="img" aria-label="Health"></div>
+      <div class="edition" id="edition" role="group" aria-label="Minecraft edition for answers">
+      <span class="edition-label">Edition:</span>
+      <button type="button" data-ed="java" aria-pressed="true">Java</button>
+      <button type="button" data-ed="bedrock" aria-pressed="false">Bedrock</button>
+  </div>
+      <div class="food" id="food" aria-hidden="true"></div></div>
+    <div class="xp" id="xp" role="progressbar" aria-label="Experience level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="xp-fill" id="xpFill"></span><span class="xp-level" id="xpLevel" title="Experience level: earn XP by asking questions" aria-hidden="true" hidden>0</span></div>
     <nav class="hotbar" id="hotbar" aria-label="Quick questions: pick an item to ask about it"></nav>
   </div>
 </main>
@@ -47,9 +53,9 @@
 <div class="rainfx" aria-hidden="true"><i></i><i></i></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<div class="clock" id="clock" aria-label="Current time"><span id="clockIcon">🌙</span><time id="clockTime"></time></div>
-<div class="ground"><img class="ground-sword" id="groundSword" src="ground-sword.svg" alt="A diamond sword stuck in the ground" width="64" height="128"><img class="ground-trident" id="groundTrident" src="items/trident-planted.svg" alt="A trident stuck in the ground" width="96" height="192"><div class="scenery" aria-hidden="true"><img class="flower" style="left:31%" src="items/poppy.svg" alt=""><img class="flower" style="left:35%" src="items/dandelion.svg" alt=""><img class="flower" style="left:55%" src="items/poppy.svg" alt=""><img class="flower" style="left:69%" src="items/dandelion.svg" alt=""></div>
-<div class="stone" aria-hidden="true"></div><footer>FindCraft · unofficial fan project, not affiliated with Mojang or Microsoft · <span id="verLabel">knows the latest Minecraft</span></footer></div>
+<div class="clock" id="clock" aria-label="Current time"><img id="clockIcon" class="pxi" src="items/moon-icon.svg" alt="" aria-hidden="true"><time id="clockTime"></time></div>
+<div class="ground"><img class="ground-sword" id="groundSword" src="ground-sword.svg" alt="A diamond sword stuck in the ground" width="64" height="128"><img class="ground-trident" id="groundTrident" src="items/trident-planted.svg" alt="A trident stuck in the ground" width="96" height="192"><div class="scenery" aria-hidden="true"><img class="flower" style="left:31%" src="items/poppy.svg" alt="" aria-hidden="true"><img class="flower" style="left:35%" src="items/dandelion.svg" alt="" aria-hidden="true"><img class="flower" style="left:55%" src="items/poppy.svg" alt="" aria-hidden="true"><img class="flower" style="left:69%" src="items/dandelion.svg" alt="" aria-hidden="true"></div>
+<div class="stone" aria-hidden="true"></div><footer>FindCraft · unofficial fan project, not affiliated with Mojang or Microsoft · <span id="verLabel">Supports Java &amp; Bedrock</span></footer></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="flash" id="flash" aria-hidden="true"></div>
 <script src="app.js"></script>
