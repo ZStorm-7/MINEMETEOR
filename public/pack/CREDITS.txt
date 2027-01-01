@@ -4,3 +4,4 @@ The pack has no published licence and is built on Minecraft textures, so if its 
 object, remove them: run `python3 tools/make_items.py` to go back to the original drawings.
 The totem is copied from the Minecraft Wiki item image and the mace is a pixel drawing based on the official render (Mojang artwork), both at the site owner request.
 Re-import with: python3 tools/import_pack.py <unzipped pack folder>
+Mace icon: the official Minecraft Wiki inventory icon (Mojang artwork, supplied by the site owner) in the hotbar, planted weapon and Spear Mace PvP button.
