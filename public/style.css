@@ -372,3 +372,16 @@ body.day .hero p{color:#0b2a5b;text-shadow:2px 2px 0 #ffffffb0}
 body.day .hero h1{text-shadow:0 0 0 #000,3px 3px 0 #000,-2px -2px 0 #0008}
 body.day .cloud{opacity:.7;z-index:0}
 .hero{position:relative;z-index:3}
+
+/* rain cycle: rain comes and goes, the sky darkens, lightning finds the planted trident */
+.rainfx{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity 2.5s ease}
+.rainfx i{position:absolute;inset:0;image-rendering:pixelated;background-repeat:repeat}
+.rainfx i:nth-child(1){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%23a9cdff'%3E%3Crect x='6' y='4' width='2' height='10'/%3E%3Crect x='22' y='30' width='2' height='12'/%3E%3Crect x='38' y='10' width='2' height='10'/%3E%3Crect x='54' y='44' width='2' height='12'/%3E%3Crect x='14' y='50' width='2' height='8'/%3E%3Crect x='46' y='24' width='2' height='8'/%3E%3C/g%3E%3C/svg%3E");animation:rainfall .42s linear infinite;opacity:.85}
+.rainfx i:nth-child(2){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%23a9cdff'%3E%3Crect x='10' y='20' width='2' height='8'/%3E%3Crect x='30' y='2' width='2' height='12'/%3E%3Crect x='50' y='36' width='2' height='10'/%3E%3Crect x='26' y='52' width='2' height='10'/%3E%3Crect x='2' y='38' width='2' height='8'/%3E%3Crect x='58' y='8' width='2' height='8'/%3E%3C/g%3E%3C/svg%3E");background-size:96px 96px;animation:rainfall .6s linear infinite;opacity:.55}
+@keyframes rainfall{to{background-position:-6px 96px}}
+body.rain .rainfx{opacity:1}
+.sky{transition:background-color 4s ease,filter 3s ease}
+body.rain .sky{filter:brightness(.55) saturate(.6)}
+body.rain .cloud{opacity:.9!important;filter:brightness(.55)}
+@media (prefers-reduced-motion:reduce){.rainfx{display:none}}
+body.rain .sun{opacity:.2!important}
