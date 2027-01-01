@@ -651,7 +651,7 @@
   // number keys pick a slot (like in the game), Enter asks about it; the mouse wheel over the hotbar scrolls through slots
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea, select, [contenteditable]")) return;
-    if (/^[1-9]$/.test(e.key)) { select(+e.key - 1); showTip(+e.key - 1, 2200); }
+    if (/^[1-9]$/.test(e.key)) { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); select(+e.key - 1); showTip(+e.key - 1, 2200); }   // blur: so Enter asks the slot instead of re-clicking a focused button
     else if (e.key === "Enter" && sel >= 0 && !e.target.closest("button")) { closePanels(); explored(sel); ask(ITEMS[sel][3]); }
   });
   hotbar.addEventListener("wheel", (e) => { e.preventDefault(); const n = ((sel < 0 ? 0 : sel) + (e.deltaY > 0 ? 1 : -1) + ITEMS.length) % ITEMS.length; select(n); showTip(n, 1800); }, { passive: false });
@@ -738,6 +738,40 @@
     for (let i = 0; i < 22; i++) parts.push({ x, y: tipY, vx: rnd(-3, 3), vy: rnd(-4, 0.5), g: 0.15, life: rnd(14, 30), max: 30, size: snap(rnd(4, 8)), color: pick(["#fff3a0", "#bff3ff", "#35c4b0"]), shrink: true });
     flashEl.classList.remove("on"); void flashEl.offsetWidth; flashEl.classList.add("on");
     if (!running) { running = true; requestAnimationFrame(stepFx); }
+  });
+
+  // ---------- living world: splash text, live version label, clickable mobs ----------
+  const SPLASHES = ["Ask anything!", "Spear mace PvP!", "Also try Terraria!", "Don't dig straight down!", "Punch a tree!", "Sssss... boom!", "Now with a hotbar!", "Lunge III!", "Mace smash!",
+    "Deep Freeze is out!", "Snowballs push players now!", "Creeper? Aw man!", "100% pixels!", "The Sift is coming!", "Mending or bust!", "Unofficial and proud!", "Trident: Riptide!", "Wind charge jump!", "Beware the frostbite!"];
+  const splashEl = document.getElementById("splash"), verLabel = document.getElementById("verLabel");
+  splashEl.textContent = pick(SPLASHES);
+  fetch("/api/version").then((r) => (r.ok ? r.json() : null)).then((v) => {
+    if (!v || !v.release) return;
+    verLabel.textContent = "up to date with Minecraft " + v.release;
+    if (Math.random() < 0.5) splashEl.textContent = v.release + " is out!";
+  }).catch(() => {});
+
+  document.querySelectorAll(".mob").forEach((m) => {
+    m.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const kind = m.dataset.kind, r = m.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * 0.4;
+      if (kind === "creeper") {                                  // hisss... then BOOM, and it respawns a while later
+        if (m.classList.contains("swell") || m.classList.contains("gone")) return;
+        m.classList.add("swell");
+        setTimeout(() => {
+          m.classList.remove("swell"); m.classList.add("gone");
+          boom(x, y, false); if (!reduceMotion) shakeScene();
+          setTimeout(() => m.classList.remove("gone"), 9000);
+        }, reduceMotion ? 0 : 800);
+        return;
+      }
+      m.classList.remove("hop"); void m.offsetWidth; m.classList.add("hop");
+      setTimeout(() => m.classList.remove("hop"), 600);
+      if (reduceMotion) return;
+      for (let i = 0; i < 9; i++) parts.push({ x: x + rnd(-16, 16), y: y - 10, vx: rnd(-0.8, 0.8), vy: rnd(-2.8, -1.2), g: 0.04, life: 36, max: 36, size: 8,
+        color: kind === "zombie" ? pick(["#5e9c4a", "#3a5a2a"]) : pick(["#ff4d6d", "#ff8fa3", "#ff2b4d"]), shrink: true });
+      if (!running) { running = true; requestAnimationFrame(stepFx); }
+    });
   });
 
   // click empty sky/background = small boom; click the logo = BIG boom

@@ -16,8 +16,8 @@ Tested with FindCraft's real tools (crafting, versions, server status, mods):
 
 | Option | Signup | Result in testing |
 |---|---|---|
-| **Pollinations** - **built in, the default**; nothing to configure | **none** | Works. Uses the tools; mostly right with `FINDCRAFT_STYLE=plain`; 7-90 s per answer; sometimes wrong on details. Public free service: no uptime promise, questions go to a third party. |
-| **Groq** free tier: just set `GROQ_API_KEY` | 1 min, no card | Tested: **best free option.** 2-3 s per answer, called the right tool every time, all of crafting/versions/server/mod questions correct. Limit: 8,000 tokens/min (about 2-4 questions/min) and 1,000 requests/day; over the limit it waits and retries (slower) instead of failing. |
+| **Pollinations** - built in, last-resort backup; nothing to configure | **none** | Works, but since Jan 2027 the free tier allows only **30 replies a day per network**, and it is slow and sloppy. Treat it as an emergency backup, not your main AI. |
+| **Groq** free tier: just set `GROQ_API_KEY` | 1 min, no card | Tested: **best free option.** 2-3 s per answer. It tries `qwen/qwen3.8-27b` first (the most faithful to the looked-up facts in testing), then `openai/gpt-oss-120b`; each model has its own free limit (observed: 8,000 tokens/min and 100 requests/day per model). Change the list with `GROQ_MODELS=a,b`. |
 | **OpenRouter** `:free` models | 1 min, no card | Not tested yet. Free models have daily limits. |
 | **Ollama** on a CPU-only machine (qwen2.5 3B / 7B) | none | Runs, but **not usable**: skipped the tools and made up recipes. Needs a GPU and a 14B+ model. |
 | **Gemini** free tier (`GEMINI_API_KEY`) | Google account | Tested: works, answers in 1-4 s using `gemini-2.5-flash` and the wiki tools. **Free quota is small**: it ran out after about 5 questions in a minute (each question = 2+ calls), and daily limits apply. Fine for a few friends, too small for a busy public site. |
@@ -28,10 +28,15 @@ Priority if several are set: Claude > `GROQ_API_KEY` / `LLM_BASE_URL` > Gemini >
 Free models are also forced to check the wiki before answering (`LLM_FORCE_LOOKUP=off` disables this); if one skips it, the server does the search for it.
 `LOG_TOOLS=1` prints each lookup the model makes, so you can see whether it really checks the wiki.
 
+## Keeping it up to date
+- Versions are **live**: the `minecraft_versions` tool reads Mojang's official version list (latest release, newest snapshot/pre-release/release candidate, dates) and the Minecraft Wiki's summary of any version, e.g. "what was in 26.4 snapshot 5?". The footer of the site shows the current version from `/api/version`.
+- `knowledge/versions.md`, `deep-freeze-26-4.md`, `projectiles.md`, `pvp-tech.md`, `speedrun.md` and `minecraft-general.md` were written from the official minecraft.net notes, Mojang's version list, Wikipedia, the Minecraft Wiki and YouTube guides (community techniques are labelled as such). When a new drop arrives, add a `knowledge/<name>.md` file; the AI does the rest.
+- Tests: `npm run test:ui` (browser test of the whole site, needs Playwright), `npm run quiz` (fixed questions per AI) and `node scripts/randomtest.js [seed]` (random questions from topic pools: tridents, snowballs, hidden PvP tech, speedrunning, new in 26.4). Read the answers too: keyword checks cannot catch every invented detail.
+
 ## 2. Use several AIs together (automatic failover)
 You do not have to pick one. Add every key you have; FindCraft builds a chain and answers with the first healthy one:
 
-`Claude -> Groq -> custom server -> Gemini -> Pollinations (free, no key, last resort)`
+`Claude -> Groq (each model) -> custom server -> Gemini -> Pollinations (free, no key, last resort)`
 
 If an AI is rate-limited, out of credits, down or has a bad key, the next one answers instead - before the visitor sees anything - and the
 failed one rests for a while. When you add a fresh key, it simply joins the chain.

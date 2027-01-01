@@ -27,6 +27,7 @@ http.createServer(async (req, res) => {
     return streamChat(body, res, req.socket.remoteAddress);
   }
   if (req.method === "GET" && url.pathname === "/api/health") return health(req, res);
+  if (req.method === "GET" && url.pathname === "/api/version") return require("./api/version")(req, res);
   if (req.method !== "GET") { res.writeHead(405); return res.end(); }
   const rel = url.pathname === "/" ? "/index.html" : decodeURIComponent(url.pathname);
   const file = path.normalize(path.join(PUBLIC, rel));

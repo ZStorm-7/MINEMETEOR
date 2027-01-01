@@ -242,8 +242,101 @@ def food(full=True):
     return im
 
 
+
+# ---------------------------------------------------------------- scenery: mobs, tree, flowers (original pixel art)
+def rect(im, x, y, w, h, c):
+    for yy in range(y, y + h):
+        for xx in range(x, x + w):
+            im.put(xx, yy, c)
+
+
+def speckle(im, x, y, w, h, colors, seed=7):
+    """deterministic 'noise' so flat colours look like Minecraft textures"""
+    for yy in range(y, y + h):
+        for xx in range(x, x + w):
+            v = (xx * 73 + yy * 151 + seed * 31) % 11
+            if v < len(colors):
+                im.put(xx, yy, colors[v])
+
+
+def pig():
+    im = Img(16, 12)
+    rect(im, 1, 3, 10, 5, "#f2a7b0"); rect(im, 1, 7, 10, 1, "#d98a95"); rect(im, 1, 3, 10, 1, "#f9bcc3")
+    rect(im, 10, 2, 5, 5, "#f2a7b0"); rect(im, 14, 4, 2, 3, "#f8c9cf"); im.put(15, 5, "#c9707c"); im.put(15, 6, "#c9707c")
+    im.put(12, 3, "#1a1014"); rect(im, 11, 1, 2, 1, "#d98a95"); im.put(0, 4, "#d98a95"); im.put(0, 3, "#d98a95")
+    for x in (2, 4, 8, 10): rect(im, x, 8, 2, 3, "#d98a95"); im.put(x, 10, "#8a5560"); im.put(x + 1, 10, "#8a5560")
+    return im
+
+
+def cow():
+    im = Img(16, 13)
+    rect(im, 1, 3, 11, 6, "#ececec"); rect(im, 3, 3, 3, 3, "#4a3024"); rect(im, 8, 5, 3, 3, "#4a3024"); rect(im, 1, 8, 11, 1, "#c9c9c9")
+    rect(im, 11, 2, 4, 5, "#4a3024"); rect(im, 13, 5, 3, 2, "#e3b9a3"); im.put(12, 3, "#ffffff"); im.put(13, 3, "#1a1014")
+    im.put(11, 1, "#e8e0c8"); im.put(14, 1, "#e8e0c8")
+    for x in (2, 4, 9, 11): rect(im, x, 9, 2, 3, "#ececec"); im.put(x, 11, "#4a3a2a"); im.put(x + 1, 11, "#4a3a2a")
+    rect(im, 7, 9, 2, 1, "#e9a9b5"); im.put(0, 4, "#4a3024")
+    return im
+
+
+def sheep():
+    im = Img(16, 13)
+    rect(im, 1, 2, 11, 7, "#f2f2f2"); speckle(im, 1, 2, 11, 7, ["#dcdcdc", "#e6e6e6"], 3); rect(im, 1, 8, 11, 1, "#cfcfcf")
+    rect(im, 11, 3, 4, 4, "#b9a48c"); im.put(12, 4, "#ffffff"); im.put(13, 4, "#1a1014"); rect(im, 14, 5, 2, 2, "#a8927a"); rect(im, 11, 2, 3, 1, "#f2f2f2")
+    for x in (2, 4, 9, 11): rect(im, x, 9, 2, 3, "#b9a48c"); im.put(x, 11, "#6a5846"); im.put(x + 1, 11, "#6a5846")
+    return im
+
+
+def creeper():
+    im = Img(16, 24)
+    rect(im, 4, 0, 8, 8, "#4caf50"); speckle(im, 4, 0, 8, 8, ["#3d8b40", "#5fc263"], 5)
+    for x, y in [(5, 2), (6, 2), (5, 3), (6, 3), (9, 2), (10, 2), (9, 3), (10, 3), (7, 4), (8, 4), (6, 5), (7, 5), (8, 5), (9, 5), (6, 6), (9, 6)]:
+        im.put(x, y, "#101810")
+    rect(im, 4, 8, 8, 10, "#4caf50"); speckle(im, 4, 8, 8, 10, ["#3d8b40", "#5fc263"], 9)
+    rect(im, 4, 18, 4, 6, "#3d8b40"); rect(im, 8, 18, 4, 6, "#4caf50"); speckle(im, 4, 18, 8, 6, ["#2f6e33", "#5fc263"], 2); rect(im, 8, 18, 1, 6, "#2f6e33")
+    return im
+
+
+def zombie():
+    im = Img(16, 24)
+    rect(im, 4, 0, 8, 8, "#5e9c4a"); speckle(im, 4, 0, 8, 8, ["#4f8a3d", "#6fae58"], 4)
+    rect(im, 5, 3, 2, 1, "#101810"); rect(im, 9, 3, 2, 1, "#101810"); rect(im, 6, 6, 4, 1, "#3a5a2a")
+    rect(im, 4, 8, 8, 8, "#2f8da8"); rect(im, 4, 15, 8, 1, "#236b80")
+    rect(im, 1, 8, 3, 8, "#5e9c4a"); rect(im, 12, 8, 3, 8, "#5e9c4a"); rect(im, 1, 8, 3, 3, "#2f8da8"); rect(im, 12, 8, 3, 3, "#2f8da8")
+    rect(im, 4, 16, 4, 8, "#3a3fa0"); rect(im, 8, 16, 4, 8, "#30338a"); rect(im, 4, 22, 4, 2, "#262626"); rect(im, 8, 22, 4, 2, "#1c1c1c")
+    return im
+
+
+def oak_tree():
+    im = Img(20, 28)
+    rect(im, 8, 14, 4, 14, "#6b4a2b"); rect(im, 8, 14, 1, 14, "#54381f"); rect(im, 11, 14, 1, 14, "#7c5836")
+    for (x, y, w, h) in [(3, 4, 14, 10), (1, 7, 18, 6), (5, 1, 10, 4), (4, 12, 12, 2)]:
+        rect(im, x, y, w, h, "#3f8f2f")
+    speckle(im, 1, 1, 18, 13, ["#2f6f23", "#56a83d", "#2f6f23"], 6)
+    for x in range(1, 19):                                    # carve the leaf-blob silhouette back into shape
+        for y in range(0, 14):
+            inside = any(a <= x < a + w and b <= y < b + h for (a, b, w, h) in [(3, 4, 14, 10), (1, 7, 18, 6), (5, 1, 10, 4), (4, 12, 12, 2)])
+            if not inside: im.p.pop((x, y), None)
+    return im
+
+
+def poppy():
+    im = Img(6, 8)
+    for y in range(3, 8): im.put(2, y, "#3f8f2f")
+    im.put(3, 5, "#3f8f2f"); im.put(1, 6, "#3f8f2f")
+    for x, y in [(1, 1), (2, 0), (3, 1), (2, 1), (1, 2), (3, 2), (2, 2)]: im.put(x, y, "#d42b2b")
+    im.put(2, 1, "#1a1014"); return im
+
+
+def dandelion():
+    im = Img(6, 8)
+    for y in range(4, 8): im.put(2, y, "#3f8f2f")
+    im.put(1, 6, "#3f8f2f")
+    for x, y in [(1, 1), (2, 0), (3, 1), (1, 2), (2, 2), (3, 2), (2, 3), (2, 1)]: im.put(x, y, "#ffd21a")
+    im.put(2, 1, "#e0a200"); return im
+
 FILES = {"sword": sword, "mace": mace, "spear": spear, "trident": trident, "wind-charge": wind_charge, "elytra": elytra, "totem": totem,
          "ender-pearl": ender_pearl, "golden-apple": golden_apple, "mace-planted": mace_planted, "trident-planted": trident_planted,
+         "pig": pig, "cow": cow, "sheep": sheep, "creeper": creeper, "zombie": zombie, "oak-tree": oak_tree, "poppy": poppy, "dandelion": dandelion,
          "heart": lambda: heart(True), "heart-empty": lambda: heart(False), "food": lambda: food(True), "food-empty": lambda: food(False)}
 
 if __name__ == "__main__":
