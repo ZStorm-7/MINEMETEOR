@@ -35,8 +35,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         return { W: innerWidth, H: innerHeight, sw: document.documentElement.scrollWidth, input: Math.round(r("#input").width), slots: document.querySelectorAll(".slot").length, icons: [...document.querySelectorAll(".slot img")].every((i) => i.complete && i.naturalWidth > 0),
           hearts: document.querySelectorAll("#hearts i").length, food: document.querySelectorAll("#food i").length, hotbarBottom: Math.round(r("#hotbar").bottom), slotW: Math.round(r(".slot").width), hotbarOnTop: top("#hotbar"), chips: document.querySelectorAll(".chips button").length,
           h1: document.querySelector("h1").textContent, ver: document.getElementById("verLabel").textContent,
-          mobs: [...document.querySelectorAll(".mob")].filter((e) => getComputedStyle(e).display !== "none").map((e) => e.querySelector("img").complete && e.querySelector("img").naturalWidth > 0),
-          anim: getComputedStyle(document.querySelector(".mob")).animationName, trees: [...document.querySelectorAll(".tree")].filter((e) => getComputedStyle(e).display !== "none" && e.naturalWidth > 0).length,
+          trees: [...document.querySelectorAll(".tree")].filter((e) => getComputedStyle(e).display !== "none" && e.naturalWidth > 0).length,
+          mobCount: document.querySelectorAll(".mob").length, cornerZombie: !!document.getElementById("groundZombie") && document.getElementById("groundZombie").naturalWidth > 0,
           plant: !!document.getElementById("groundMace") && !!document.getElementById("groundTrident") }; });
       check("no sideways scroll", m.sw <= m.W, `${m.sw}/${m.W}`);
       check("input is wide", m.input >= Math.min(300, m.W * 0.6), m.input + "px");
@@ -45,9 +45,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       check("10 hearts + 10 hunger icons", m.hearts === 10 && m.food === 10);
       check("heading is FindCraft, 6 quick-question buttons", m.h1 === "FindCraft" && m.chips === 6);
       check("live version label", /Minecraft 26\.4\.1/.test(m.ver), m.ver);
-      check("mobs load and wander; trees and planted weapons drawn", m.mobs.length >= 3 && m.mobs.every(Boolean) && m.anim === "wander" && m.trees >= 2 && m.plant);
-      const x0 = await p.evaluate(() => Math.round(document.querySelector(".mob.pig").getBoundingClientRect().left)); await sleep(2200);
-      check("a pig really walks", x0 !== (await p.evaluate(() => Math.round(document.querySelector(".mob.pig").getBoundingClientRect().left))));
+      check("trees, planted weapons and corner zombie drawn, no wandering mobs", m.trees >= 2 && m.plant && m.mobCount === 0 && m.cornerZombie);
       if (OUT) await p.screenshot({ path: `${OUT}/ui-${label.split(" ")[0]}-1-start.png` });
 
       // chat: quick button -> typing indicator -> formatted, safe answer
@@ -85,12 +83,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       await p.click("#groundTrident", { force: true }); await sleep(120); check("planted trident zaps", await p.evaluate(() => document.getElementById("groundTrident").classList.contains("zap")));
       check("menu has the PvP category", (await p.evaluate(() => { document.getElementById("menuBtn").click(); return [...document.querySelectorAll("#tabs button")].map((t) => t.textContent).join("|"); })).includes("PvP"));
       await p.evaluate(() => document.body.classList.add("day")); await sleep(3300);
-      check("zombie only walks at night", (await p.evaluate(() => getComputedStyle(document.querySelector(".mob.zombie")).opacity)) === "0");
-      if (!o.hasTouch) {
-        await p.evaluate(() => document.querySelector(".mob.creeper").click()); await sleep(200);
-        const sw = await p.evaluate(() => document.querySelector(".mob.creeper").classList.contains("swell")); await sleep(1300);
-        check("creeper swells then explodes", sw && (await p.evaluate(() => document.querySelector(".mob.creeper").classList.contains("gone"))));
-      }
       if (OUT) { await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await sleep(300); await p.screenshot({ path: `${OUT}/ui-${label.split(" ")[0]}-2-ground.png` }); }
       check("no JavaScript errors", errors.length === 0, errors.join(" | ").slice(0, 120));
       await ctx.close();

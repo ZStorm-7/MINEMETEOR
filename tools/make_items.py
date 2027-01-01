@@ -409,6 +409,74 @@ def pickaxe_icon():
     for x, y in [(4, 3), (5, 2), (6, 2), (7, 2), (8, 2), (9, 3), (10, 4), (11, 5), (12, 6), (12, 7), (13, 8), (3, 4), (2, 5), (11, 4)]: im.put(x, y, "#5decf5")
     im.outline(); return im
 
+# ---------------------------------------------------------------- v2 tools: bolder shapes, 3-tone shading (light edge / body / shadow)
+def band(im, x0, y0, x1, y1, cols):
+    """staircase stripe from (x0,y0) to (x1,y1); cols = colours from the lit (left) edge to the shadow (right) edge"""
+    n = max(abs(x1 - x0), abs(y1 - y0)) or 1
+    for i in range(n + 1):
+        x = round(x0 + (x1 - x0) * i / n); y = round(y0 + (y1 - y0) * i / n)
+        for k, c in enumerate(cols):
+            im.put(x + k, y, c)
+
+
+GOLD3 = ["#fff0a0", "#f0b428", "#a8701a"]
+WOOD3 = ["#b98552", "#8b5a2b", "#5a3a1d"]
+
+
+def handle_and_guard(im, gx, gy):
+    """gold crossguard centred on (gx,gy) running down-right, then a wooden grip going down-left with a gold pommel"""
+    for k in range(-3, 4):
+        im.put(gx + k, gy + k, GOLD3[1]); im.put(gx + k, gy + k + 1, GOLD3[2])
+    im.put(gx - 3, gy - 3, GOLD3[0]); im.put(gx - 2, gy - 2, GOLD3[0])
+    band(im, gx - 1, gy + 2, gx - 4, gy + 5, WOOD3[:2])
+    im.put(gx - 5, gy + 6, GOLD3[1]); im.put(gx - 5, gy + 5, GOLD3[0])
+
+
+def sword():
+    im = Img()
+    band(im, 14, 0, 7, 7, ["#d8fffb", "#3fe3d1", "#1c8f9c"])         # diamond blade
+    im.put(15, 0, "#ffffff"); im.put(14, 1, "#ffffff")
+    for x, y in [(11, 3), (10, 4), (9, 5)]: im.put(x, y, "#bffcf5")        # glint
+    handle_and_guard(im, 7, 9)
+    im.outline(); return im
+
+
+def mace():
+    im = Img()
+    band(im, 9, 8, 2, 15, WOOD3[:2])
+    for x, y in [(8, 8), (9, 7), (10, 6)]: im.put(x, y, GOLD3[1]); im.put(x + 1, y, GOLD3[2])
+    cx, cy = 11, 4.5
+    ball(im, cx, cy, 4.3, "#5b5b66", "#a3a3b5", "#30303a", "#e2e2f0")
+    for (sx, sy) in [(11, 0), (15, 4), (14, 1), (6, 3), (7, 0), (15, 7), (12, 9)]:
+        im.put(sx, sy, "#c7c7d8")
+    for (sx, sy) in [(10, 1), (13, 2), (8, 4), (14, 6)]:
+        im.put(sx, sy, "#8a8a9c")
+    im.outline(); return im
+
+
+def spear():
+    im = Img()
+    band(im, 9, 7, 1, 15, WOOD3[:2])
+    for x, y in [(8, 8), (9, 7)]: im.put(x, y, "#d58a45"); im.put(x + 1, y, "#8f5424")          # copper wrap
+    band(im, 14, 1, 10, 5, ["#ffffff", "#c6cde0", "#7d86a0"])                                      # leaf blade
+    for x, y in [(15, 0), (13, 3), (12, 2), (11, 4)]: im.put(x, y, "#e9eefb")
+    im.put(15, 2, "#7d86a0"); im.put(12, 5, "#7d86a0"); im.put(14, 3, "#5d6680")
+    im.outline(); return im
+
+
+def trident():
+    im = Img()
+    band(im, 11, 5, 2, 14, ["#9fc2cf", "#5f8796", "#3a5a68"])     # shaft
+    T = ["#c9fff4", "#35c4b0", "#1b7a6e"]
+    band(im, 7, 3, 12, 8, [T[1], T[2]])                              # crossbar (down-right)
+    for (x, y) in [(7, 3), (8, 2), (9, 1), (9, 0)]: im.put(x, y, T[1])                        # left prong
+    for (x, y) in [(13, 9), (14, 8), (15, 7), (15, 6)]: im.put(x, y, T[1])                    # right prong
+    for (x, y) in [(10, 4), (11, 3), (12, 2), (13, 1), (14, 0)]: im.put(x, y, T[1]); im.put(x + 1, y, T[2])   # middle prong
+    for (x, y) in [(9, 0), (15, 6), (14, 0)]: im.put(x, y, T[0])
+    im.put(8, 2, T[0]); im.put(12, 2, T[0])
+    im.outline(); return im
+
+
 FILES = {"sword": sword, "mace": mace, "spear": spear, "trident": trident, "wind-charge": wind_charge, "elytra": elytra, "totem": totem,
          "ender-pearl": ender_pearl, "golden-apple": golden_apple, "mace-planted": mace_planted, "trident-planted": trident_planted,
          "diamond": diamond, "book": book, "chest": chest, "grass-block": grass_block, "nether-star": nether_star, "pickaxe-icon": pickaxe_icon, "pig": pig, "cow": cow, "sheep": sheep, "creeper": creeper, "zombie": zombie, "oak-tree": oak_tree, "poppy": poppy, "dandelion": dandelion,

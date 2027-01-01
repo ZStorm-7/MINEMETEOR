@@ -327,7 +327,7 @@ html,body{overflow-x:hidden;max-width:100%}
   .chips button{font-size:18px;padding:4px 6px;min-height:38px}
 }
 
-/* ===== v4: living Minecraft world (mobs wander the grass, trees, flowers), title-screen splash text ===== */
+/* ===== v4: living Minecraft world (trees, flowers) ===== */
 .hero{position:relative}
 .titlewrap{position:relative;display:inline-block}
 
@@ -338,23 +338,6 @@ html,body{overflow-x:hidden;max-width:100%}
 .flower{width:24px;bottom:calc(100% - 20px)}
 @media (max-width:640px){.tree{width:64px}.t2{width:76px;left:48%}.t3{display:none}.flower{width:18px}}
 
-.mob{position:absolute;bottom:calc(100% - 26px);z-index:1;cursor:pointer;animation:wander var(--d,50s) linear infinite}
-.mob i{display:block;animation:face var(--d,50s) steps(1) infinite}
-.mob img{display:block;image-rendering:pixelated;animation:mobbob .6s steps(2) infinite}
-.pig img,.cow img,.sheep img{width:64px}
-.creeper img,.zombie img{width:56px}
-@keyframes wander{0%,3%{transform:translateX(0)}47%,53%{transform:translateX(var(--r,20vw))}97%,100%{transform:translateX(0)}}
-@keyframes face{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
-@keyframes mobbob{50%{transform:translateY(-2px)}}
-.mob.hop img{animation:mobhop .55s steps(6)}
-@keyframes mobhop{0%,100%{transform:none}40%{transform:translateY(-26px)}}
-.mob.swell img{animation:swell .8s steps(8) forwards}
-@keyframes swell{0%{transform:scale(1)}100%{transform:scale(1.4);filter:brightness(3.2)}}
-.mob.gone{visibility:hidden}
-body.day .mob.zombie{opacity:0;pointer-events:none;transition:opacity 3s}
-.mob.zombie{transition:opacity 3s}
-@media (max-width:640px){.pig img,.cow img,.sheep img{width:46px}.creeper img,.zombie img{width:40px}.sheep,.cow{display:none}}
-@media (prefers-reduced-motion:reduce){.mob,.mob i,.mob img{animation:none}}
 /* the game UI always paints above the world scenery (trees, mobs) */
 .chat{position:relative;z-index:4}
 
