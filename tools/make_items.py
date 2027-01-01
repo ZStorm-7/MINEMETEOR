@@ -602,6 +602,70 @@ def mace_planted():
     im.outline(); return im
 
 
+# ---------------------------------------------------------------- v5: hand-drawn mace and totem (vanilla-like shapes, my own pixels)
+MACE_ROWS = [
+    ".......kkkkk....",
+    "......kmllhhk...",
+    ".....kmllhhdkk..",
+    "....kmlllhddddk.",
+    "....kmllmddddddk",
+    "....kmmmmdddddk.",
+    ".....kmmmdddkk..",
+    "......kkddkk....",
+    "......krRrk.....",
+    ".....krRrpk.....",
+    "....krRrpk......",
+    "...krRrpk.......",
+    "..krRrpk........",
+    ".kdrrpk.........",
+    ".kddkk..........",
+    "..kkk...........",
+]
+MACE_KEY = {"k": "#1b1d28", "d": "#3a3e4d", "m": "#5d6377", "l": "#8b92a6", "h": "#cdd6ee", "r": "#5a6fb4", "R": "#8e86d6", "p": "#2b3c7a"}
+
+
+def mace():
+    im = Img(); im.ascii(MACE_ROWS, MACE_KEY); return im
+
+
+def mace_planted():
+    im = Img(16, 32)
+    for y in range(15, 32):
+        im.put(6, y, "#8e86d6"); im.put(7, y, "#5a6fb4"); im.put(8, y, "#5a6fb4"); im.put(9, y, "#2b3c7a")
+        im.put(5, y, "#1b1d28"); im.put(10, y, "#1b1d28")
+    big = Img(16, 16); big.ascii(MACE_ROWS[:8], MACE_KEY)               # the mace head, scaled 2x
+    for (x, y), c in big.p.items():
+        for dx in (0, 1):
+            for dy in (0, 1):
+                im.put(x // 1 * 1 if False else (x * 2 - 8 + dx) // 1, y * 2 + dy, c) if 0 <= x * 2 - 8 + dx < 16 else None
+    return im
+
+
+TOTEM_ROWS = [
+    "....bbbbbbbb....",
+    "...byyyyyyyyb...",
+    "...byywwyyyyb...",
+    "...bgwyttywgb...",
+    "...bGgyttygGb...",
+    "bbbbotyyyytobbbb",
+    "bytbotyyyytobytb",
+    ".bbbbotyytobbbb.",
+    "....botyytob....",
+    "....bottttob....",
+    "....bbbbbbbb....",
+    "....botttttob...",
+    "....botyytob....",
+    ".....bbbbbb.....",
+    "................",
+    "................",
+]
+TOTEM_KEY = {"b": "#8a4a16", "y": "#f4e08c", "t": "#d9a94a", "o": "#c98a3a", "w": "#ffffff", "g": "#3fe07a", "G": "#12a046"}
+
+
+def totem():
+    im = Img(); im.ascii(TOTEM_ROWS, TOTEM_KEY); return im
+
+
 FILES = {"sword": sword, "mace": mace, "spear": spear, "trident": trident, "wind-charge": wind_charge, "elytra": elytra, "totem": totem,
          "ender-pearl": ender_pearl, "golden-apple": golden_apple, "mace-planted": mace_planted, "trident-planted": trident_planted,
          "diamond": diamond, "book": book, "chest": chest, "grass-block": grass_block, "nether-star": nether_star, "pickaxe-icon": pickaxe_icon, "oak-tree": oak_tree, "poppy": poppy, "dandelion": dandelion,
