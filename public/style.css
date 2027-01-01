@@ -385,3 +385,9 @@ body.rain .sky{filter:brightness(.55) saturate(.6)}
 body.rain .cloud{opacity:.9!important;filter:brightness(.55)}
 @media (prefers-reduced-motion:reduce){.rainfx{display:none}}
 body.rain .sun{opacity:.2!important}
+
+/* start screen: topic buttons, then sub-topics */
+.chips .topic{flex:1 1 calc(33% - 8px);font-size:23px}
+.chips.sub .chips-head{flex:0 0 100%;color:#ffffa0;font:22px/1.2 var(--body);text-shadow:2px 2px 0 #000;margin-bottom:2px}
+.chips .back{background:#4b4b4b;color:#d0d0d0}
+@media (max-width:640px){.chips .topic{flex:1 1 calc(50% - 8px);font-size:20px}}
