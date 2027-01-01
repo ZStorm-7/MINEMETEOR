@@ -247,7 +247,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .msg.rich code,.msg.rich pre code{font-family:var(--body);font-size:inherit}
 
 /* ===== v3: Minecraft HUD (hearts, hunger, XP, hotbar of quick questions), tooltips, advancement toasts, planted mace + trident ===== */
-.hud{align-self:center;width:min(100%,476px);display:flex;flex-direction:column;gap:5px;--hs:clamp(11px,calc((100vw - 96px)/20),18px)}
+.hud{align-self:center;width:min(100%,760px);display:flex;flex-direction:column;gap:6px;--hs:clamp(11px,calc((100vw - 96px)/20),26px)}
 .hud-bars{display:flex;justify-content:space-between;padding:0 1px}
 .hearts,.food{display:flex;gap:2px}
 .food{flex-direction:row-reverse}
@@ -374,3 +374,10 @@ body.day .mob.zombie{opacity:0;pointer-events:none;transition:opacity 3s}
 @keyframes zhit{30%{transform:rotate(-14deg) translateX(6px)}60%{transform:rotate(6deg)}}
 @media (max-width:520px){.ground-zombie{left:calc(3% + 50px);width:42px;height:63px;bottom:calc(100% - 20px)}}
 @media (prefers-reduced-motion:reduce){.ground-zombie,.ground-zombie.hit{animation:none}}
+
+/* bigger hotbar: larger slots, icons and numbers on every screen */
+.hotbar{padding:4px}
+.slot{margin:2px}
+.slot img{width:88%;height:88%;margin:6%}
+.slot .num{font-size:clamp(10px,1.6vw,16px);right:4px;bottom:1px}
+@media (max-width:640px){.slot{margin:1px}.hotbar{padding:3px;border-width:3px}}

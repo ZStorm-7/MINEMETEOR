@@ -39,7 +39,7 @@ All pixel art (items, mobs, trees, icons) is drawn from scratch by `tools/make_i
 ## 2. Use several AIs together (automatic failover)
 You do not have to pick one. Add every key you have; FindCraft builds a chain and answers with the first healthy one:
 
-`Claude -> Groq (each model) -> custom server -> Gemini -> Pollinations (free, no key, last resort)`
+`Claude -> Gemini -> Groq (each key, each model) -> custom server -> Pollinations (free, no key, last resort)`. Gemini is tried first because it answers best; put several Groq keys in `GROQ_API_KEY=key1,key2` as backup.
 
 If an AI is rate-limited, out of credits, down or has a bad key, the next one answers instead - before the visitor sees anything - and the
 failed one rests for a while. When you add a fresh key, it simply joins the chain.
