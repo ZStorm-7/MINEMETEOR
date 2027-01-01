@@ -301,14 +301,14 @@ html,body{overflow-x:hidden;max-width:100%}
 @media (prefers-reduced-motion:reduce){.toast{animation:none}.hearts.regen i,.xp.levelup .xp-fill,.xp.levelup .xp-level{animation:none}}
 
 /* a mace and a trident planted in the grass next to the diamond sword (click them!) */
-.ground-trident{position:absolute;bottom:calc(100% - 26px);width:64px;height:128px;z-index:2;image-rendering:pixelated;cursor:pointer;transform-origin:50% 100%}
+.ground-trident{position:absolute;bottom:calc(100% - 44px);width:96px;height:192px;z-index:2;image-rendering:pixelated;cursor:pointer;transform-origin:50% 100%}
 .ground-trident{left:84%;filter:drop-shadow(0 0 6px #35c4b066)}
 .ground-trident:hover{filter:drop-shadow(0 0 10px #5eead6) brightness(1.1)}
 @keyframes smash{0%,100%{transform:none}30%{transform:translateY(-80px) rotate(-6deg)}52%{transform:translateY(10px) scale(1.06,.9)}68%{transform:translateY(-8px)}84%{transform:translateY(2px)}}
 .ground-trident.zap{animation:zap .7s steps(7)}
 @keyframes zap{0%,100%{filter:drop-shadow(0 0 6px #35c4b066)}15%,45%,75%{filter:drop-shadow(0 0 22px #fff) brightness(2)}30%,60%{filter:drop-shadow(0 0 12px #5eead6)}}
 @media (max-width:640px){
-  .ground-trident{width:48px;height:96px;bottom:calc(100% - 20px)}
+  .ground-trident{width:72px;height:144px;bottom:calc(100% - 33px)}
   .ground-trident{left:78%}
 }
 @media (prefers-reduced-motion:reduce){.ground-trident.zap{animation:none}}
