@@ -89,6 +89,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       await p.evaluate(() => document.querySelectorAll("#hotbar .slot")[2].click()); await sleep(200);
       check("clicking during an answer shows 'Still answering' (not ignored)", /Still answering/.test(await p.evaluate(() => document.getElementById("toasts").textContent)));
       await sleep(4000);
+      // rain: ?rain=1 starts a storm; the overlay shows and lightning strikes the planted trident by itself
+      await p.goto(BASE + "/?rain=1", { waitUntil: "networkidle" }); await sleep(600);
+      check("rain overlay appears when it rains", await p.evaluate(() => document.body.classList.contains("rain") && getComputedStyle(document.querySelector(".rainfx")).opacity !== "0"));
+      await p.waitForFunction(() => document.getElementById("groundTrident").classList.contains("zap"), null, { timeout: 15000 }).then(() => check("lightning strikes the trident while it rains", true)).catch(() => check("lightning strikes the trident while it rains", false));
       check("no JavaScript errors", errors.length === 0, errors.join(" | ").slice(0, 120));
       await ctx.close();
     }

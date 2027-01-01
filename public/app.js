@@ -712,8 +712,7 @@
 
   // the planted trident calls lightning
   const tridentEl = document.getElementById("groundTrident");
-  tridentEl.addEventListener("click", (e) => {
-    e.stopPropagation();
+  function zapTrident() {
     tridentEl.classList.remove("zap"); void tridentEl.offsetWidth; tridentEl.classList.add("zap");
     setTimeout(() => tridentEl.classList.remove("zap"), 720);
     if (reduceMotion) return;
@@ -726,7 +725,20 @@
     for (let i = 0; i < 22; i++) parts.push({ x, y: tipY, vx: rnd(-3, 3), vy: rnd(-4, 0.5), g: 0.15, life: rnd(14, 30), max: 30, size: snap(rnd(4, 8)), color: pick(["#fff3a0", "#bff3ff", "#35c4b0"]), shrink: true });
     flashEl.classList.remove("on"); void flashEl.offsetWidth; flashEl.classList.add("on");
     if (!running) { running = true; requestAnimationFrame(stepFx); }
-  });
+  }
+  tridentEl.addEventListener("click", (e) => { e.stopPropagation(); zapTrident(); });
+
+  // ---------- rain cycle: dry spell, then rain for a while; lightning hits the planted trident while it rains ----------
+  // (open the page with ?rain=1 to start a storm right away)
+  if (!reduceMotion) {
+    const raining = () => document.body.classList.contains("rain");
+    const startRain = () => { document.body.classList.add("rain"); setTimeout(stopRain, rnd(25000, 45000)); };
+    const stopRain = () => { document.body.classList.remove("rain"); setTimeout(startRain, rnd(50000, 110000)); };
+    const strikes = () => { if (raining() && !document.hidden) zapTrident(); setTimeout(strikes, rnd(3500, 8500)); };
+    if (/[?&]rain=1\b/.test(location.search)) { document.body.classList.add("rain"); setTimeout(stopRain, 60000); }
+    else setTimeout(startRain, rnd(20000, 50000));
+    setTimeout(strikes, 3000);
+  }
 
   // ---------- live version label ----------
   const verLabel = document.getElementById("verLabel");
