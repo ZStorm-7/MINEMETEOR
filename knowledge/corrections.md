@@ -20,3 +20,18 @@ Elytra: found only in End ships. Repair with phantom membranes on an anvil, or b
 
 ## Is Hypixel or a server online (status checks can fail)
 Hypixel (mc.hypixel.net) is a very large public server. Status pings can fail or be blocked by big networks even when the server is up, so an "offline" result from a ping tool is NOT proof. Say you could not verify it.
+
+## Frostbite: what it is and how to fight it
+A frostbite is a zombie variant (26.4 Deep Freeze, Java) that spawns at night in cold biomes and in ice caves. Its melee hits apply the Freezing effect and some hold ice balls to throw. It has slightly more health and is slightly slower than a zombie. A zombie turns into a frostbite after 22 seconds with its head or legs in powder snow, unless it wears leather armor. There is NO "thawing" mechanic: you just fight it like a zombie (keep moving, leather armor blocks Freezing buildup, fire or a fire-aspect weapon works). Baby frostbites are 5% of spawns, are fast and can fit 1-block gaps. Drops: rotten flesh and ice balls.
+
+## Deep Freeze is a game drop, NOT a dimension
+26.4 "Deep Freeze" (released December 8, 2026, Java Edition) is a game drop: ice caves, icicles, ice crystals, brittle ice, frostbites, ice balls and the Freezing effect. It is not a dimension. Snowball Showdown is a SEPARATE official event server (PvP with snowball blasters, Dec 26 2026 to Jan 3 2027) made to celebrate the drop. Do not mix the event into answers about frostbites or ice caves.
+
+## Mace exists in Java AND Bedrock
+The mace is in both Java Edition and Bedrock Edition. Differences: Java attack speed 0.6 (slow swing), durability 500; Bedrock has NO attack cooldown, durability 501. Same smash attack, Density, Breach and Wind Burst in both. (Spanish: la maza existe en Java y en Bedrock.)
+
+## Mace enchantments: which can be combined
+Density and Breach CANNOT be combined with each other (nor with Sharpness, Smite or Bane of Arthropods). Wind Burst CAN be combined with Density or with Breach (it is compatible with both). Unbreaking, Mending, Fire Aspect and Smite-type rules are normal. A common kit is a Density V + Wind Burst mace, or a Breach IV + Wind Burst mace.
+
+## Elytra: where they are and what the End ship has
+Elytra are found in End ships, which sometimes generate attached to End cities on the End's outer islands. The elytra hangs in an item frame in the ship's treasure room, with a shulker and a dragon head nearby. There is NO "conduit room": conduits belong to ocean monuments and shipwrecks, not the End.
