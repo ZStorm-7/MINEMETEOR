@@ -8,6 +8,12 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "public", "items")
 OL = "#15111a"   # outline
 
 
+def mix(a, b, t):
+    """blend colour a toward b by t (0..1); colours are #rrggbb"""
+    pa = [int(a[i:i + 2], 16) for i in (1, 3, 5)]; pb = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(pa, pb))
+
+
 class Img:
     def __init__(s, w=16, h=16):
         s.w, s.h, s.p = w, h, {}
@@ -29,7 +35,26 @@ class Img:
                 if d <= r:
                     s.put(x, y, fn(x, y, d))
 
+    def rim(s, amt=0.22):
+        """soft light on the top/left edges of every shape, like a lit 3D item"""
+        for (x, y), c in list(s.p.items()):
+            if (x, y - 1) not in s.p or (x - 1, y) not in s.p:
+                s.p[(x, y)] = mix(c, "#ffffff", amt)
+
     def outline(s, c=OL, diag=True):
+        if c == OL:                                   # default: soft outline tinted by the colour it surrounds
+            s.rim()
+            fill = dict(s.p)
+            add = {}
+            for (x, y) in fill:
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        q = (x + dx, y + dy)
+                        if (dx or dy) and q not in fill and 0 <= q[0] < s.w and 0 <= q[1] < s.h:
+                            add.setdefault(q, []).append(fill[(x, y)])
+            for q, cols in add.items():
+                s.p[q] = mix(cols[0], "#000000", 0.62)
+            return
         add = set()
         for (x, y) in list(s.p):
             for dx in (-1, 0, 1):
@@ -151,7 +176,7 @@ def elytra():
     im.ascii(left, legend, 0, 2)
     right = [r[::-1] for r in left]
     im.ascii(right, legend, 8, 2)
-    return im
+    im.rim(0.16); return im
 
 
 def totem():
@@ -164,7 +189,7 @@ def totem():
             elif ch == "E": im.put(x, y + 1, "#2b1a05")
             elif ch == "G": im.put(x, y + 1, "#3ec96f")
             elif ch == "M": im.put(x, y + 1, "#2b1a05")
-    im.put(7, 6, "#bff5cf"); return im
+    im.put(7, 6, "#bff5cf"); im.rim(0.16); return im
 
 
 def ender_pearl():
