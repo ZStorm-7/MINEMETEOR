@@ -39,12 +39,7 @@
   </form>
   <div class="hud" id="hud">
     <div class="hud-bars"><div class="hearts" id="hearts" role="img" aria-label="Health"></div>
-      <div class="edition" id="edition" role="group" aria-label="Minecraft edition for answers">
-      <span class="edition-label">Edition:</span>
-      <button type="button" data-ed="java" aria-pressed="true">Java</button>
-      <button type="button" data-ed="bedrock" aria-pressed="false">Bedrock</button>
-  </div>
-      <div class="food" id="food" aria-hidden="true"></div></div>
+            <div class="food" id="food" aria-hidden="true"></div></div>
     <div class="xp" id="xp" role="progressbar" aria-label="Experience level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="xp-fill" id="xpFill"></span><span class="xp-level" id="xpLevel" title="Experience level: earn XP by asking questions" aria-hidden="true" hidden>0</span></div>
     <nav class="hotbar" id="hotbar" aria-label="Quick questions: pick an item to ask about it"></nav>
   </div>
@@ -54,6 +49,11 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <div class="clock" id="clock" aria-label="Current time"><img id="clockIcon" class="pxi" src="items/moon-icon.svg" alt="" aria-hidden="true"><time id="clockTime"></time></div>
+<div class="edition" id="edition" role="group" aria-label="Minecraft edition for answers">
+      <span class="edition-label">Edition:</span>
+      <button type="button" data-ed="java" aria-pressed="true">Java</button>
+      <button type="button" data-ed="bedrock" aria-pressed="false">Bedrock</button>
+  </div>
 <div class="ground"><img class="ground-sword" id="groundSword" src="ground-sword.svg" alt="A diamond sword stuck in the ground" width="64" height="128"><img class="ground-trident" id="groundTrident" src="items/trident-planted.svg" alt="A trident stuck in the ground" width="96" height="192"><div class="scenery" aria-hidden="true"><img class="flower" style="left:31%" src="items/poppy.svg" alt="" aria-hidden="true"><img class="flower" style="left:35%" src="items/dandelion.svg" alt="" aria-hidden="true"><img class="flower" style="left:55%" src="items/poppy.svg" alt="" aria-hidden="true"><img class="flower" style="left:69%" src="items/dandelion.svg" alt="" aria-hidden="true"></div>
 <div class="stone" aria-hidden="true"></div><footer>FindCraft · unofficial fan project, not affiliated with Mojang or Microsoft · <span id="verLabel">Supports Java &amp; Bedrock</span></footer></div>
 <canvas id="fx" aria-hidden="true"></canvas>
