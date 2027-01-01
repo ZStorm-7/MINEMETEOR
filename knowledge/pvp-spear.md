@@ -20,7 +20,7 @@ Jabbing launches you forward. Level I about 9 blocks per second, II about 18, II
 Spears hit several enemies at once, hit through cobwebs and tall grass (so they beat web bubbling), and knock primed TNT sideways. In Java you can hold a spear in the offhand for charge attacks, but then you cannot jab with it. Bedrock has no offhand spear.
 
 ## Spear Mace PvP (how people play it)
-The official kit (Minecraft Wiki, "no consensus yet" so it varies): netherite sword, netherite axe, netherite spear (Lunge III), shield, a Density V + Wind Burst I mace and a Breach IV mace, wind charges, ender pearls, Protection IV netherite armor, totem, bottles o' enchanting, food. Some variants add an elytra and fireworks.
+The official kit (Minecraft Wiki, "no consensus yet" so it varies): netherite sword, netherite axe, netherite spear (Lunge III), shield, a Density V + Wind Burst I mace (no Breach in the spear mace kit), wind charges, ender pearls, Protection IV netherite armor, totem, bottles o' enchanting, food. Some variants add an elytra and fireworks.
 A sensible plan built from how each item works, not an official rule: use the spear's reach and Lunge to close distance or escape, wind charges to gain height, the mace for a burst smash (axe first to break shields), and totems, golden apples and pearls to survive. Competitive players mix these differently.
 Careful: attribute swapping (switching items right after hitting) can move spear reach or Lunge onto other items. Many servers patch it, and some Spear Mace kits use a wooden spear if it is patched. Read the server's rules.
 
