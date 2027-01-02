@@ -410,5 +410,11 @@ body.rain .sun{opacity:.2!important}
 }
 
 /* touch screens have no Cursor button, so the pills sit right under the clock */
-@media (pointer:coarse){.edition{top:58px}}
-@media (max-width:560px){.edition{font-size:16px;gap:4px}.edition-label{display:none}.edition button{font-size:16px;padding:3px 8px;min-height:26px}}
+@media (pointer:coarse) and (min-width:561px){.edition{top:58px}}
+/* phones: the pills replace the tagline, centered BELOW the title (no extra height, never over the title) */
+@media (max-width:560px){
+  .hero p{display:none}
+  .edition{position:static;justify-content:center;margin:8px auto 0;width:max-content;font-size:16px;gap:4px;padding:3px 6px}
+  .edition-label{display:none}
+  .edition button{font-size:17px;padding:3px 10px;min-height:28px}
+}
