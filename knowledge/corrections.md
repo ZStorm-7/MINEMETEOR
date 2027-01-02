@@ -35,3 +35,18 @@ Density and Breach CANNOT be combined with each other (nor with Sharpness, Smite
 
 ## Elytra: where they are and what the End ship has
 Elytra are found in End ships, which sometimes generate attached to End cities on the End's outer islands. The elytra hangs in an item frame in the ship's treasure room, with a shulker and a dragon head nearby. There is NO "conduit room": conduits belong to ocean monuments and shipwrecks, not the End.
+
+## Netherite upgrade: where the template comes from and the smithing slot order
+The netherite upgrade smithing template is found ONLY in bastion remnants, inside chests (not in brewing stands, not in Nether fortresses). It is consumed when used, but you can duplicate it with 1 existing template + 1 netherrack + 7 diamonds at a crafting table. Smithing table slots, left to right: 1) the netherite upgrade template, 2) the diamond tool or armor piece, 3) a netherite ingot. The upgraded gear keeps its enchantments and trims and costs no XP.
+
+## Totem of undying: what you get when it pops
+When a totem activates (held in either hand) you come back with just 1 HP (half a heart), NOT full health, and not Resistance. All your existing status effects are removed and you get: Regeneration II for 45 seconds, Fire Resistance I for 40 seconds and Absorption II for 5 seconds. Each totem is used once. It does not save you from the void or /kill.
+
+## Warden: what it has and how to sneak past
+The warden has 500 health, no armor, no shield and no totem. It is blind and detects you by vibrations (footsteps, blocks, items), smell and sound. The main way to sneak past is to crouch (sneak) and move slowly: a sneaking player does not create vibrations while moving, but jumping, falling or shooting a projectile still does. Wool under you or on the floor muffles some vibrations. Its melee hits hard and its sonic boom ignores armor and shields; its Darkness pulse is also a warning. Killing it is rarely worth it: it drops one sculk catalyst and a little XP.
+
+## Creeper: explosion power, fuse and how to beat it
+A creeper explodes with power 3 (about TNT-like damage to blocks and players); a charged creeper (struck by lightning) explodes with power 6. The fuse is about 1.5 seconds once it is near you. A shield blocks the blast damage. To cancel the explosion, get far enough away or break line of sight so the fuse stops, or kill it first: hit it and back off (knockback stops the fuse), or use a bow. Cats and ocelots scare creepers away. They are not blocks-proof: build with blast-resistant blocks, and keep away from charged creepers.
+
+## Game rules changed names: advance_time (Java) vs doDaylightCycle (Bedrock)
+In Java Edition the daylight-cycle game rule is now `advance_time` (the old name `doDaylightCycle` was the older Java name). In Bedrock Edition it is still `doDaylightCycle`. Use `/gamerule advance_time false` on Java to freeze time, and `/gamerule doDaylightCycle false` on Bedrock. Java game rules were renamed in the 1.21.11 era, so tell the user to check the rule name in the Game rule wiki page if a command says "unknown rule".
